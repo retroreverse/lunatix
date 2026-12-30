@@ -1,0 +1,418 @@
+[
+  {
+    "candidate": "maint player loop with break",
+    "retained": false,
+    "object_size_before": 29872,
+    "object_size_after": 30131,
+    "differing_bytes": 15816,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "maint mail loop with break and continue",
+    "retained": false,
+    "object_size_before": 29872,
+    "object_size_after": 30139,
+    "differing_bytes": 15829,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "fixlen loop with break",
+    "retained": false,
+    "object_size_before": 85953,
+    "object_size_after": 85934,
+    "differing_bytes": 63491,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "special_reset jump 25 inline return tail",
+    "retained": false,
+    "object_size_before": 104057,
+    "object_size_after": 104149,
+    "differing_bytes": 23272,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "special_reset jump 24 inline return tail",
+    "retained": false,
+    "object_size_before": 104057,
+    "object_size_after": 104149,
+    "differing_bytes": 23265,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "special_reset jump 23 inline return tail",
+    "retained": false,
+    "object_size_before": 104057,
+    "object_size_after": 104141,
+    "differing_bytes": 24956,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "special_reset jump 22 inline return tail",
+    "retained": false,
+    "object_size_before": 104057,
+    "object_size_after": 104145,
+    "differing_bytes": 24912,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "special_reset jump 21 inline return tail",
+    "retained": false,
+    "object_size_before": 104057,
+    "object_size_after": 104145,
+    "differing_bytes": 24943,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "special_reset jump 20 inline return tail",
+    "retained": false,
+    "object_size_before": 104057,
+    "object_size_after": 104145,
+    "differing_bytes": 25025,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "special_reset jump 19 inline return tail",
+    "retained": false,
+    "object_size_before": 104057,
+    "object_size_after": 104145,
+    "differing_bytes": 25039,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "special_reset jump 18 inline return tail",
+    "retained": false,
+    "object_size_before": 104057,
+    "object_size_after": 104145,
+    "differing_bytes": 25116,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "special_reset jump 17 inline return tail",
+    "retained": false,
+    "object_size_before": 104057,
+    "object_size_after": 104145,
+    "differing_bytes": 25187,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "special_reset jump 16 inline return tail",
+    "retained": false,
+    "object_size_before": 104057,
+    "object_size_after": 104145,
+    "differing_bytes": 25195,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "special_reset jump 15 inline return tail",
+    "retained": false,
+    "object_size_before": 104057,
+    "object_size_after": 104141,
+    "differing_bytes": 25715,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "special_reset jump 14 inline return tail",
+    "retained": false,
+    "object_size_before": 104057,
+    "object_size_after": 104145,
+    "differing_bytes": 26609,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "special_reset jump 13 inline return tail",
+    "retained": false,
+    "object_size_before": 104057,
+    "object_size_after": 104149,
+    "differing_bytes": 26552,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "special_reset jump 12 inline return tail",
+    "retained": false,
+    "object_size_before": 104057,
+    "object_size_after": 104145,
+    "differing_bytes": 28820,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "special_reset jump 11 inline return tail",
+    "retained": false,
+    "object_size_before": 104057,
+    "object_size_after": 104145,
+    "differing_bytes": 28935,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "special_reset jump 10 inline return tail",
+    "retained": false,
+    "object_size_before": 104057,
+    "object_size_after": 104145,
+    "differing_bytes": 29662,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "special_reset jump 9 inline return tail",
+    "retained": false,
+    "object_size_before": 104057,
+    "object_size_after": 104145,
+    "differing_bytes": 29716,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "special_reset jump 8 inline return tail",
+    "retained": false,
+    "object_size_before": 104057,
+    "object_size_after": 104145,
+    "differing_bytes": 29840,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "special_reset jump 7 inline return tail",
+    "retained": false,
+    "object_size_before": 104057,
+    "object_size_after": 104145,
+    "differing_bytes": 30244,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "special_reset jump 6 inline return tail",
+    "retained": false,
+    "object_size_before": 104057,
+    "object_size_after": 104145,
+    "differing_bytes": 30265,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "special_reset jump 5 inline return tail",
+    "retained": false,
+    "object_size_before": 104057,
+    "object_size_after": 104149,
+    "differing_bytes": 31194,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "special_reset jump 4 inline return tail",
+    "retained": false,
+    "object_size_before": 104057,
+    "object_size_after": 104149,
+    "differing_bytes": 31213,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "special_reset jump 3 inline return tail",
+    "retained": false,
+    "object_size_before": 104057,
+    "object_size_after": 104149,
+    "differing_bytes": 31290,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "special_reset jump 2 inline return tail",
+    "retained": false,
+    "object_size_before": 104057,
+    "object_size_after": 104149,
+    "differing_bytes": 31366,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "special_reset jump 1 inline return tail",
+    "retained": false,
+    "object_size_before": 104057,
+    "object_size_after": 104149,
+    "differing_bytes": 31359,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "show_menu_prompt jump 11 inline return tail",
+    "retained": false,
+    "object_size_before": 104057,
+    "object_size_after": 104132,
+    "differing_bytes": 78947,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "show_menu_prompt jump 10 inline return tail",
+    "retained": false,
+    "object_size_before": 104057,
+    "object_size_after": 104131,
+    "differing_bytes": 78626,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "show_menu_prompt jump 9 inline return tail",
+    "retained": false,
+    "object_size_before": 104057,
+    "object_size_after": 104137,
+    "differing_bytes": 78713,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "show_menu_prompt jump 8 inline return tail",
+    "retained": false,
+    "object_size_before": 104057,
+    "object_size_after": 104134,
+    "differing_bytes": 79033,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "show_menu_prompt jump 7 inline return tail",
+    "retained": false,
+    "object_size_before": 104057,
+    "object_size_after": 104133,
+    "differing_bytes": 79227,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "show_menu_prompt jump 6 inline return tail",
+    "retained": false,
+    "object_size_before": 104057,
+    "object_size_after": 104138,
+    "differing_bytes": 79620,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "show_menu_prompt jump 5 inline return tail",
+    "retained": false,
+    "object_size_before": 104057,
+    "object_size_after": 104131,
+    "differing_bytes": 79771,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "show_menu_prompt jump 4 inline return tail",
+    "retained": false,
+    "object_size_before": 104057,
+    "object_size_after": 104138,
+    "differing_bytes": 80196,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "show_menu_prompt jump 3 inline return tail",
+    "retained": false,
+    "object_size_before": 104057,
+    "object_size_after": 104140,
+    "differing_bytes": 80152,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "show_menu_prompt jump 2 inline return tail",
+    "retained": false,
+    "object_size_before": 104057,
+    "object_size_after": 104137,
+    "differing_bytes": 80170,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "show_menu_prompt jump 1 inline return tail",
+    "retained": false,
+    "object_size_before": 104057,
+    "object_size_after": 104137,
+    "differing_bytes": 80191,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "enter_hospital jump 1 inline return tail",
+    "retained": false,
+    "object_size_before": 104057,
+    "object_size_after": 104159,
+    "differing_bytes": 79221,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "finish_room jump 3 inline return tail",
+    "retained": false,
+    "object_size_before": 104057,
+    "object_size_after": 104077,
+    "differing_bytes": 45852,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "finish_room jump 2 inline return tail",
+    "retained": false,
+    "object_size_before": 104057,
+    "object_size_after": 104077,
+    "differing_bytes": 47599,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "finish_room jump 1 inline return tail",
+    "retained": false,
+    "object_size_before": 104057,
+    "object_size_after": 104081,
+    "differing_bytes": 49916,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "ask_name jump 2 inline return tail",
+    "retained": false,
+    "object_size_before": 104057,
+    "object_size_after": 104140,
+    "differing_bytes": 82787,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "ask_name jump 1 inline return tail",
+    "retained": false,
+    "object_size_before": 104057,
+    "object_size_after": 104053,
+    "differing_bytes": 84175,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "ask_illness jump 1 inline return tail",
+    "retained": false,
+    "object_size_before": 104057,
+    "object_size_after": 104091,
+    "differing_bytes": 83661,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "after_rooms jump 1 inline return tail",
+    "retained": false,
+    "object_size_before": 104057,
+    "object_size_after": 104111,
+    "differing_bytes": 49116,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "maint player do loop",
+    "retained": true,
+    "object_size_before": 29872,
+    "object_size_after": 29872,
+    "differing_bytes": 4,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "maint mail do loop",
+    "retained": true,
+    "object_size_before": 29872,
+    "object_size_after": 29872,
+    "differing_bytes": 2,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "fixlen while condition assignment",
+    "retained": false,
+    "object_size_before": 85953,
+    "object_size_after": 85938,
+    "differing_bytes": 63695,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "fixlen do loop with else break",
+    "retained": true,
+    "object_size_before": 85953,
+    "object_size_after": 85953,
+    "differing_bytes": 4,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  },
+  {
+    "candidate": "lunatix_status IGM do loop with continue",
+    "retained": true,
+    "object_size_before": 104057,
+    "object_size_after": 104057,
+    "differing_bytes": 4,
+    "verification": "OMF code/data/fixup/symbol records; dependency COMENT records excluded"
+  }
+]

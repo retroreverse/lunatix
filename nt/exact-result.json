@@ -1,0 +1,50 @@
+{
+  "target": "/home/retroreverse/agent/dedos/reconstructions/lunatix-decomp/build/whole-dll-nt/reference/LUNATIX.DLL",
+  "candidate": "/home/retroreverse/agent/dedos/reconstructions/lunatix-decomp/build/whole-dll-nt/LUNATIX.DLL",
+  "target_sha256": "cf48e29ad792e20ed0ce9a79820da33ba97c8e65dd3c142ec5443b29c89d9be4",
+  "candidate_sha256": "cf48e29ad792e20ed0ce9a79820da33ba97c8e65dd3c142ec5443b29c89d9be4",
+  "target_bytes": 188416,
+  "candidate_bytes": 188416,
+  "whole_file_byte_differences": 0,
+  "identical": true,
+  "target_timestamp": "0x93ab242b",
+  "candidate_timestamp": "0x93ab242b",
+  "regions": [
+    {
+      "name": "PE header",
+      "target_bytes": 1536,
+      "candidate_bytes": 1536,
+      "byte_differences": 0
+    },
+    {
+      "name": "CODE",
+      "target_bytes": 117248,
+      "candidate_bytes": 117248,
+      "byte_differences": 0
+    },
+    {
+      "name": "DATA",
+      "target_bytes": 53248,
+      "candidate_bytes": 53248,
+      "byte_differences": 0
+    },
+    {
+      "name": ".idata",
+      "target_bytes": 2560,
+      "candidate_bytes": 2560,
+      "byte_differences": 0
+    },
+    {
+      "name": ".edata",
+      "target_bytes": 3072,
+      "candidate_bytes": 3072,
+      "byte_differences": 0
+    },
+    {
+      "name": ".reloc",
+      "target_bytes": 9728,
+      "candidate_bytes": 9728,
+      "byte_differences": 0
+    }
+  ]
+}

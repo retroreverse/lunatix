@@ -51,3 +51,7 @@ Original per-target handoff and recovery notes are preserved in `dos/`, `nt/`, `
     - CodeBase 5.0 and CodeScreens**: `discmaster.textfiles.com`, `07.iso`, folders
     - LGCOMM**: `4 Source Code & Development/MajorBBS/MajorBBS 6.12 Dev Kit.zip`
 
+## Version History (Git Tags)
+
+- **`v1.2`:** Lunatix v1.2 (WG 1.x/2.0 DOS LUNATIX.DLL byte-exact)
+- **`v3.0`:** Lunatix v3.0 (Unified DOS + NT #ifdef GCWINNT LUNATIX.DLL byte-exact)
