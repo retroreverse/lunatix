@@ -1,0 +1,92 @@
+DECLARE FUNCTION OptDef$ (Num%)
+DECLARE FUNCTION FileOK! (File$)
+DECLARE SUB CenterMsg (Row%, Msg$)
+DECLARE SUB Box (Top%, Lft%)
+' LUNOPTS - LUNATIX door options file maintenance
+'
+' Usage:  LUNOPTS <path>
+'
+' Brings CWDLOPTS.DAT in <path> up to the 23 lines this release expects.
+' Lines already present are kept, missing ones get a default value.
+
+DIM SHARED Op$(23)
+DIM SHARED OK%
+
+P$ = COMMAND$
+P$ = LTRIM$(RTRIM$(P$))
+IF P$ = "" THEN END
+IF RIGHT$(P$, 1) <> "\" THEN P$ = P$ + "\"
+
+IF FileOK!(P$ + "CWDLOPTS.DAT") = 0 THEN
+  OPEN P$ + "CWDLOPTS.DAT" FOR OUTPUT SHARED AS #1
+  CLOSE #1
+END IF
+
+Count% = 0
+OPEN P$ + "CWDLOPTS.DAT" FOR INPUT SHARED AS #1
+ReadLine:
+IF NOT EOF(1) THEN
+  Count% = Count% + 1
+  LINE INPUT #1, Op$(Count%)
+  IF Count% < 23 THEN GOTO ReadLine
+END IF
+CLOSE #1
+
+FOR I% = Count% + 1 TO 23
+  Op$(I%) = OptDef$(I%)
+NEXT I%
+
+OPEN P$ + "CWDLOPTS.DAT" FOR OUTPUT SHARED AS #1
+FOR I% = 1 TO 23
+  PRINT #1, Op$(I%)
+NEXT I%
+CLOSE #1
+END
+
+NoFile: OK% = 0
+RESUME NEXT
+
+Trouble:
+PRINT "Error has been encountered! Please press <Enter> ";
+WaitKey: Key$ = INKEY$
+IF Key$ <> CHR$(13) THEN GOTO WaitKey
+END
+
+DEFINT A-Z
+FUNCTION OptDef$ (Num)
+  Value$ = ""
+  IF Num = 1 THEN Value$ = "UN-REGISTERED"
+  IF Num = 2 THEN Value$ = "UN-REGISTERED"
+  IF Num = 3 THEN Value$ = "0000/0000/000"
+  IF Num = 4 THEN Value$ = "0000/0000/000"
+  IF Num = 5 THEN Value$ = "SYSOP"
+  IF Num = 6 THEN Value$ = "Imenz Aine"
+  IF Num = 7 THEN Value$ = "15"
+  IF Num = 8 THEN Value$ = "250"
+  IF Num = 9 THEN Value$ = "5"
+  IF Num = 10 THEN Value$ = "50"
+  IF Num = 11 THEN Value$ = "20"
+  IF Num = 12 THEN Value$ = "1"
+  IF Num = 13 THEN Value$ = "1"
+  IF Num = 14 THEN Value$ = "1"
+  IF Num = 15 THEN Value$ = "`"
+  IF Num = 16 THEN Value$ = "0"
+  IF Num = 17 THEN Value$ = "0000/0000/000"
+  IF Num = 18 THEN Value$ = "18"
+  IF Num = 19 THEN Value$ = "5"
+  IF Num = 20 THEN Value$ = "DISABLE"
+  IF Num = 21 THEN Value$ = "6"
+  IF Num = 22 THEN Value$ = "1"
+  IF Num = 23 THEN Value$ = "0"
+  OptDef$ = Value$
+END FUNCTION
+
+DEFSNG A-Z
+FUNCTION FileOK! (File$)
+  OK% = 1
+  ON ERROR GOTO NoFile
+  OPEN File$ FOR INPUT SHARED AS #1
+  CLOSE #1
+  ON ERROR GOTO Trouble
+  FileOK! = OK%
+END FUNCTION

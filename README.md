@@ -1,0 +1,53 @@
+# Lunatix (`LUNATIX.DLL`)
+
+Unified MajorBBS / Worldgroup source repository (DOS + NT + support utilities).
+
+## Status Summary
+
+| Field | Value |
+|---|---|
+| **Module / Game** | Lunatix |
+| **DLL / Binary ID(s)** | `LUNATIX.DLL` |
+| **Version(s)** | MBBS 6.x |
+| **DOS Platform** | Yes (BC++ 4.52 NE16) |
+| **NT Platform** | Yes (BC++ 5.0 PE32) |
+| **DOS Byte-Exact** | Whole-DLL Exact (`cmp -s` exit 0) |
+| **NT Byte-Exact** | Whole-DLL Exact (5.3F NT `LUNATIX.DLL`, `cmp -s` exit 0) |
+| **Humanization** | Full (Paladine-polished) |
+| **Source Unification** | Unified `src/` (`#ifdef GCWINNT`, 4 merged `LUNATIX*.C` files) + `dos-wg12/`, `dos-wg3/`, `nt-whole/` + `utils/lunopts/` |
+| **Support Utilities** | `LUNOPTS.EXE` (byte-exact) |
+
+## Build & Verification
+
+```bash
+python3 build.py                 # build & verify all targets (DOS, NT, utils)
+python3 build.py --target dos    # DOS only (or BUILD_TARGET=dos)
+python3 build.py --target nt     # NT only  (or BUILD_TARGET=nt)
+python3 build.py --target utils  # support utilities only
+```
+
+Original per-target handoff and recovery notes are preserved in `dos/`, `nt/`, `utils/`, or `docs/`.
+
+## Known Original Bugs & DOS/NT Divergences (For Future Light-Patch Pass)
+
+> Kept verbatim in this repository to preserve byte-exactness (`cmp -s` exit 0). Planned for cleanup in a future light-patch branch.
+
+- **Preserved original bugs / `(sic)` quirks:**
+  - `LUNATIX.C`: /* (sic) Unused storage fixes the original global layout. */
+  - `LUNATIX.C`: /* (sic) Unused storage fixes the original global layout. */
+  - `LUNATIX.C`: /* (sic) Unused storage fixes the original global layout. */
+  - `LUNATIX.C`: /* (sic) BCC shares this name-entry block; duplication changes emitted branches. */
+  - `LUNATIX.C`: /* (sic) Explicit terminator preserves Borland string pooling. */
+  - `LUNATIX.C`: /* (sic) Dead store preserves the original stack/code layout. */
+- **Documented match-only forms, quirks & divergences (from original handoff/recovery docs):**
+  - *Current verified totals:*
+    - part01 and part03: symbol-coverage lines (externs used by the new functions) and one task line per new function were added to the verifiers. No comparison logic was removed or rela
+    - part04: `build/part04/verify.py` is byte-identical to the pre-wave copy. `src/part04_map.json` gained the symbols, seven additional support helpers and the function entry. `STRING_
+    - Same-segment call relaxation and local placement are modelled per shard; support/context helpers do not count as owned candidates. No TLINK run is part of any proof.
+  - *Reference and baseline:*
+    - `python3 -m unittest test_audit.py`: **5 tests PASS**. These cover macros versus game
+    - Final SHA-256: `6eb0b8462b063cdfc3eccc9c23ce5842c0dc3877cf7cd5c07995d703813d6307`.
+  - *Read this first:*
+    - CodeBase 5.0 and CodeScreens**: `discmaster.textfiles.com`, `07.iso`, folders
+    - LGCOMM**: `4 Source Code & Development/MajorBBS/MajorBBS 6.12 Dev Kit.zip`
+
