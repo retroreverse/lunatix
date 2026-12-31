@@ -363,8 +363,8 @@ int startgame(void)
  char clean[22];
  if(usrptr->substt==0) {
   blankplayer();
-  strncpy(lun.userid,usaptr,0x1e);
-  btuxnf(usrnum,0,0x13);
+  strncpy(lun.userid,usaptr,30);
+  btuxnf(usrnum,0,19);
   memsave();
   showtitle();
   outprf(usrnum);
@@ -373,7 +373,7 @@ int startgame(void)
  }
  if(usrptr->substt==1) {
   memload();
-  strcpy(text2,pad(hospital_name,0x16));
+  strcpy(text2,pad(hospital_name,22));
   strcat(text2," ");
   prfmsg(1,text2);
   if(registered>0 && strlen(reg_sysop)>4 && strlen(reg_bbs)>4 && two_user_license==0) {
@@ -385,12 +385,12 @@ int startgame(void)
    else sprintf(msg,"`@ Lunatix is `^REGISTERED `8(2-user license) `@on this BBS!!\n\n");
    printcolor(msg);
   } else {
-   sprintf(msg,"\n%c[A     `8L`4unatix `8i`4s ```4UNREGISTERED ```8c`4urrently!\n\n",0x1b);
+   sprintf(msg,"\n%c[A     `8L`4unatix `8i`4s ```4UNREGISTERED ```8c`4urrently!\n\n",27);
    printcolor(msg);
   }
   outprf(usrnum);
   lun.counter=0;
-  usrptr->substt=0x20;
+  usrptr->substt=32;
   memsave();
   loadplayer(usaptr,1);
   return 1;
@@ -399,34 +399,34 @@ int startgame(void)
   char c=color_key;
   memload();
   if(sameas(lun.name,"NEW!?!?!")) {
-   prfmsg(5,(unsigned char)c,(unsigned char)c,(unsigned char)c,(unsigned char)c,(unsigned char)c,(unsigned char)c,(unsigned char)c,(unsigned char)c,(unsigned char)c,(unsigned char)c,(unsigned char)c,(unsigned char)c,(unsigned char)c,(unsigned char)c,(unsigned char)c,(unsigned char)c,0x25);
-   setcolor(0xe,0);
+   prfmsg(5,(unsigned char)c,(unsigned char)c,(unsigned char)c,(unsigned char)c,(unsigned char)c,(unsigned char)c,(unsigned char)c,(unsigned char)c,(unsigned char)c,(unsigned char)c,(unsigned char)c,(unsigned char)c,(unsigned char)c,(unsigned char)c,(unsigned char)c,(unsigned char)c,37);
+   setcolor(14,0);
    usrptr->substt=5;
-   setinputlen(0x14);
+   setinputlen(20);
    goto ask_name; /* (sic) BCC shares this name-entry block; duplication changes emitted branches. */
   }
   lun.mail_ready=0;
   lun.room=0;
-  if(strchr(lun.name,0x25)!=0) {
-   strcpy(msg,replace(lun.name,0x25,0x5e));
+  if(strchr(lun.name,37)!=0) {
+   strcpy(msg,replace(lun.name,37,94));
    strcpy(lun.name,msg);
   }
   memsave();
   if(online_count>=2 && two_user_license!=0) {
    showstart78();
-   usrptr->substt=0x4e;
+   usrptr->substt=78;
    return 1;
   }
   addonline();
   saveonlinestat(1);
   showstartmenu();
-  usrptr->substt=0x12;
+  usrptr->substt=18;
   return 1;
  }
 ask_name:
  if(usrptr->substt==5) {
   memload();
-  setinputlen(0x14);
+  setinputlen(20);
   printcolor("\n`$Who ya wanna be? `6(Your Patient Name)`$: ");
   usrptr->substt=3;
   outprf(usrnum);
@@ -441,7 +441,7 @@ ask_name:
   unused_buf[0]=0; /* (sic) Dead store preserves the original stack/code layout. */
   memload();
   rstrin();
-  strncpy(tmp,input,0x14);
+  strncpy(tmp,input,20);
   strcpy(clean,fixlen(tmp));
   if(strlen(clean)<1) {
    exitgame();
@@ -457,7 +457,7 @@ ask_name:
    return 1;
   }
   strcpy(lun.entry,"\0"); /* (sic) Explicit terminator preserves Borland string pooling. */
-  strncpy(lun.entry,clean,0x14);
+  strncpy(lun.entry,clean,20);
   usrptr->substt=4;
   lun.counter=3;
   memsave();
@@ -470,11 +470,11 @@ ask_name:
   c=getyesno();
   if(c!='Y') {
    usrptr->substt=5;
-   setinputlen(0x14);
+   setinputlen(20);
    goto ask_name; /* (sic) BCC shares this name-entry block; duplication changes emitted branches. */
   }
 #ifdef GCWINNT
-  lun.sex=usaptr[0xd5];
+  lun.sex=usaptr[213];
 #else
   lun.sex=usaptr->sex;
 #endif
@@ -486,7 +486,7 @@ ask_illness:
  if(usrptr->substt==6) {
   memload();
   prfmsg(6,hospital_name);
-  setcolor(0xe,0);
+  setcolor(14,0);
   prf("---> ");
   usrptr->substt=7;
   outprf(usrnum);
@@ -518,72 +518,72 @@ ask_illness:
    usrptr->substt=9;
    return 1;
   }
-  strncpy(lun.room_shape,input,0xa);
-  usrptr->substt=0xa;
+  strncpy(lun.room_shape,input,10);
+  usrptr->substt=10;
   qmadlib(2);
   outprf(usrnum);
   memsave();
   return 1;
  }
- if(usrptr->substt==0xa) {
+ if(usrptr->substt==10) {
   memload();
   rstrin();
   if(strlen(input)<3) {
    qmadlib(2);
    outprf(usrnum);
-   usrptr->substt=0xa;
+   usrptr->substt=10;
    return 1;
   }
-  strncpy(lun.room_color,input,0xa);
-  usrptr->substt=0xb;
+  strncpy(lun.room_color,input,10);
+  usrptr->substt=11;
   qmadlib(3);
   outprf(usrnum);
   memsave();
   return 1;
  }
- if(usrptr->substt==0xb) {
+ if(usrptr->substt==11) {
   memload();
   rstrin();
   if(strlen(input)<3) {
    qmadlib(3);
    outprf(usrnum);
-   usrptr->substt=0xb;
+   usrptr->substt=11;
    return 1;
   }
-  strncpy(lun.ceiling_thing,input,0xa);
-  usrptr->substt=0xc;
+  strncpy(lun.ceiling_thing,input,10);
+  usrptr->substt=12;
   qmadlib(4);
   outprf(usrnum);
   memsave();
   return 1;
  }
- if(usrptr->substt==0xc) {
+ if(usrptr->substt==12) {
   memload();
   rstrin();
   if(strlen(input)<3) {
    qmadlib(4);
    outprf(usrnum);
-   usrptr->substt=0xc;
+   usrptr->substt=12;
    return 1;
   }
-  strncpy(lun.pictured_person,input,0x14);
-  usrptr->substt=0xd;
+  strncpy(lun.pictured_person,input,20);
+  usrptr->substt=13;
   qmadlib(5);
   outprf(usrnum);
   memsave();
   return 1;
  }
- if(usrptr->substt==0xd) {
+ if(usrptr->substt==13) {
   memload();
   rstrin();
   if(strlen(input)<3) {
    qmadlib(5);
    outprf(usrnum);
-   usrptr->substt=0xd;
+   usrptr->substt=13;
    return 1;
   }
-  strncpy(lun.room_adjective,input,0xa);
-  usrptr->substt=0xe;
+  strncpy(lun.room_adjective,input,10);
+  usrptr->substt=14;
   memsave();
   printcolor("\n`3Dr. Hammer looks over his notes and asks `2\"Is this correct?\"\n\n");
   sprintf(msg,"`6%s, %s, %s, %s, and %s?\n\n",lun.room_shape,lun.room_color,lun.ceiling_thing,lun.pictured_person,lun.room_adjective);
@@ -593,7 +593,7 @@ ask_illness:
   outprf(usrnum);
   return 1;
  }
- if(usrptr->substt==0xe) {
+ if(usrptr->substt==14) {
   char c;
   memload();
   c=getyesno();
@@ -604,9 +604,9 @@ ask_illness:
    outprf(usrnum);
    return 1;
   }
-  setinputlen(0x80);
-  if(strchr(lun.name,0x25)!=0) {
-   strcpy(msg,replace(lun.name,0x25,0x5e));
+  setinputlen(128);
+  if(strchr(lun.name,37)!=0) {
+   strcpy(msg,replace(lun.name,37,94));
    strcpy(lun.name,msg);
   }
   lun.mail_ready=0;
@@ -624,12 +624,12 @@ ask_illness:
   fprintf(today_file,"%s\n","`8                -=\360=-`4=\360=-=\360=-=\360=-=\360=-=\360=-=\360=-=\360=-=\360=-=\360=`8-=\360=-");
   if(online_count>=2 && two_user_license!=0) {
    showstart78();
-   usrptr->substt=0x4e;
+   usrptr->substt=78;
    return 1;
   }
   addonline();
   showstartmenu();
-  usrptr->substt=0x12;
+  usrptr->substt=18;
   return 1;
  }
  return 0;
@@ -649,12 +649,12 @@ int preplaymenu(void)
  memload();
  lun.room=0;
  memsave();
- if(usrptr->substt==0x12) {
+ if(usrptr->substt==18) {
   if(margc==0) {
   show_menu_prompt:
    setcolor(9,0);
    prf(prompt(7));
-   usrptr->substt=0x12;
+   usrptr->substt=18;
    outprf(usrnum);
    return 1;
   }
@@ -666,7 +666,7 @@ int preplaymenu(void)
    {
        setcolor(9,0);
        prf(prompt(7));
-       usrptr->substt=0x12;
+       usrptr->substt=18;
        outprf(usrnum);
        return 1;
    }
@@ -680,7 +680,7 @@ int preplaymenu(void)
    {
        setcolor(9,0);
        prf(prompt(7));
-       usrptr->substt=0x12;
+       usrptr->substt=18;
        outprf(usrnum);
        return 1;
    }
@@ -694,10 +694,10 @@ int preplaymenu(void)
   }
   if(sameas(margv[0],"SAY")) {
    if(margc==1) {
-    usrptr->substt=0x39;
-    lun.return_step=0x12;
+    usrptr->substt=57;
+    lun.return_step=18;
     memsave();
-    strcpy(text1,prompt(0x39));
+    strcpy(text1,prompt(57));
     printcolor(text1);
     outprf(usrnum);
     return 1;
@@ -722,32 +722,32 @@ int preplaymenu(void)
     prompt_hidden=1;
     showstartmenu();
     prompt_hidden=0;
-    usrptr->substt=0x12;
+    usrptr->substt=18;
     return 1;
    }
    if(sameto("ACTION",margv[0])) {
-    if(lun.illness==1) prfmsg(0x4d);
-    if(lun.illness==2) prfmsg(0x4e);
-    if(lun.illness==3) prfmsg(0x4f);
+    if(lun.illness==1) prfmsg(77);
+    if(lun.illness==2) prfmsg(78);
+    if(lun.illness==3) prfmsg(79);
     pressenter();
-    usrptr->substt=0x13;
+    usrptr->substt=19;
     outprf(usrnum);
     return 1;
    }
    if(sameas(margv[0],"V")) {
     viewstats();
-    usrptr->substt=0x13;
+    usrptr->substt=19;
     return 1;
    }
    if(sameas(margv[0],"S")) {
     if(haskey(sysop_key)) {
-     prfmsg(0x44);
+     prfmsg(68);
      pressenter();
      outprf(usrnum);
-     usrptr->substt=0x13;
+     usrptr->substt=19;
      return 1;
     }
-    strncpy(line_buf,randomline("lun5data\\lunsysno.txt"),0x4f);
+    strncpy(line_buf,randomline("lun5data\\lunsysno.txt"),79);
     printcolor(line_buf);
 #ifdef GCWINNT
     goto show_menu_prompt; /* (sic) BCC shares this menu epilogue; inlining changes emitted branches. */
@@ -755,14 +755,14 @@ int preplaymenu(void)
     {
         setcolor(9,0);
         prf(prompt(7));
-        usrptr->substt=0x12;
+        usrptr->substt=18;
         outprf(usrnum);
         return 1;
     }
 #endif
    }
    if(sameas(margv[0],"C")) {
-    usrptr->substt=0x13;
+    usrptr->substt=19;
     strcpy(igm.str[8],"\0"); /* (sic) Explicit terminator preserves Borland string pooling. */
     igm.saved_pos=0;
     igm.saved_input_max=0;
@@ -771,7 +771,7 @@ int preplaymenu(void)
     return 1;
    }
    if(sameas(margv[0],"I")) {
-    usrptr->substt=0x13;
+    usrptr->substt=19;
     strcpy(igm.str[8],"\0"); /* (sic) Explicit terminator preserves Borland string pooling. */
     igm.saved_pos=0;
     igm.saved_input_max=0;
@@ -780,7 +780,7 @@ int preplaymenu(void)
     return 1;
    }
    if(sameas(margv[0],"L")) {
-    usrptr->substt=0x13;
+    usrptr->substt=19;
     lun.counter=10;
     loadplayer(" ",4);
     prfmsg(4);
@@ -796,18 +796,18 @@ int preplaymenu(void)
      printcolor("`!... `7What? You're not dead? `!...\n");
      goto show_menu_prompt; /* (sic) BCC shares this menu epilogue; inlining changes emitted branches. */
     }
-    givestat(0xc);
+    givestat(12);
     memsave();
     savegame(0);
     goto enter_hospital; /* (sic) BCC shares this admission tail; inlining changes emitted branches. */
    }
    if(sameas(margv[0],"BUSY")) {
-    if(!hasstat(0x14)) {
-     prfmsg(0x48);
-     givestat(0x14);
+    if(!hasstat(20)) {
+     prfmsg(72);
+     givestat(20);
     } else {
-     prfmsg(0x49);
-     removestat(0x14);
+     prfmsg(73);
+     removestat(20);
     }
     memsave();
     saveonlinestat(5);
@@ -817,22 +817,22 @@ int preplaymenu(void)
     {
         setcolor(9,0);
         prf(prompt(7));
-        usrptr->substt=0x12;
+        usrptr->substt=18;
         outprf(usrnum);
         return 1;
     }
 #endif
    }
    if(sameas(margv[0],"MODE")) {
-    if(!hasstat(0x15)) {
+    if(!hasstat(21)) {
      printcolor("\n`5Expert mode is now `$ON. `5Type `#MODE `5to turn it back off.\n");
      printcolor("`6Menus will no longer be shown so you can play quicker now.\n");
      printcolor("`6To see a menu in expert mode, you can still use `$? `6to re-display.\n\n");
-     givestat(0x15);
+     givestat(21);
     } else {
      printcolor("\n`5Expert mode is now `$OFF. `5Type `#MODE `5to turn it back on.\n");
      printcolor("`6use `$? `6to re-show your menu if needed now.\n\n");
-     removestat(0x15);
+     removestat(21);
     }
     memsave();
 #ifdef GCWINNT
@@ -841,21 +841,21 @@ int preplaymenu(void)
     {
         setcolor(9,0);
         prf(prompt(7));
-        usrptr->substt=0x12;
+        usrptr->substt=18;
         outprf(usrnum);
         return 1;
     }
 #endif
    }
    if(sameas(margv[0],"B")) {
-    removestat(0xc);
+    removestat(12);
     memsave();
     savegame(0);
    enter_hospital:
     lun.room=1;
     saveonlinestat(1);
     memsave();
-    usrptr->substt=0x40;
+    usrptr->substt=64;
     if(lun.idle_days>0 && lun.guard_pay>0) lun.guard_pay=-1;
     readmail();
     return 1;
@@ -863,12 +863,12 @@ int preplaymenu(void)
    if(sameas(margv[0],"D")) {
     lun.mail_ready=1;
     memsave();
-    usrptr->substt=0x13;
+    usrptr->substt=19;
     viewdaily(1);
     return 1;
    }
    if(sameas(margv[0],"Y")) {
-    usrptr->substt=0x13;
+    usrptr->substt=19;
     viewdaily(0);
     return 1;
    }
@@ -882,7 +882,7 @@ int preplaymenu(void)
    {
        setcolor(9,0);
        prf(prompt(7));
-       usrptr->substt=0x12;
+       usrptr->substt=18;
        outprf(usrnum);
        return 1;
    }
@@ -893,20 +893,20 @@ int preplaymenu(void)
 #else
   if(my_damage==2) { setcolor(9,0);
    prf(prompt(7));
-   usrptr->substt=0x12;
+   usrptr->substt=18;
    outprf(usrnum);
    return 1; }
 #endif
  }
- if(usrptr->substt==0x13) {
+ if(usrptr->substt==19) {
   showstartmenu();
-  usrptr->substt=0x12;
+  usrptr->substt=18;
   return 1;
  }
- prfmsg(0x25);
+ prfmsg(37);
  setcolor(9,0);
  prf(prompt(7));
- usrptr->substt=0x12;
+ usrptr->substt=18;
  outprf(usrnum);
  return 1;
 }
@@ -943,13 +943,13 @@ short inglobal(void)
 int playgame(void)
 {
     memload();
-    if (usrptr->substt == 0x14) {
+    if (usrptr->substt == 20) {
         if (!margc) {
-            if (lun.room == 0x17) {
+            if (lun.room == 23) {
                 sprintf(text1, "`!Each line you type will be `3mailed `!to `&%s`h`(.\n", oth.name);
                 printcolor(text1);
                 printcolor("`3Type a line to send or type `^SEND `3by itself to return to your room.\n");
-                setinputlen(0x4c);
+                setinputlen(76);
             }
             whoishere();
             showmainprompt();
@@ -972,8 +972,8 @@ int playgame(void)
             }
             if (sameas(margv[0], "SAY")) {
                 if (margc == 1) {
-                    usrptr->substt = 0x39;
-                    strcpy(text1, prompt(0x39));
+                    usrptr->substt = 57;
+                    strcpy(text1, prompt(57));
                     printcolor(text1);
                     outprf(usrnum);
                     return 1;
@@ -986,37 +986,37 @@ int playgame(void)
         }
         if (margc >= 1 || lun.room == 0x17) {
             if (sameas(margv[0], "?")) {
-                if (lun.room == 0x1c) {
+                if (lun.room == 28) {
                     igm.file_pos = igm.loop_pos;
                     memsave();
-                    btuinj(usrnum, 0xf0);
-                    usrptr->substt = 0x1b;
+                    btuinj(usrnum, 240);
+                    usrptr->substt = 27;
                     return 1;
                 }
                 prompt_hidden = 1;
                 displayroom(lun.room);
                 prompt_hidden = 0;
                 outprf(usrnum);
-                usrptr->substt = 0x14;
+                usrptr->substt = 20;
                 return 1;
             }
             if (sameas(margv[0], "V")) {
                 viewstats();
-                usrptr->substt = 0x15;
+                usrptr->substt = 21;
                 return 1;
             }
             if (sameto("ACTION", margv[0])) {
                 if (lun.illness == 1) {
-                    prfmsg(0x4d);
+                    prfmsg(77);
                 }
                 if (lun.illness == 2) {
-                    prfmsg(0x4e);
+                    prfmsg(78);
                 }
                 if (lun.illness == 3) {
-                    prfmsg(0x4f);
+                    prfmsg(79);
                 }
                 pressenter();
-                usrptr->substt = 0x15;
+                usrptr->substt = 21;
                 outprf(usrnum);
                 return 1;
             }
@@ -1032,7 +1032,7 @@ int playgame(void)
             }
             if (sameas(margv[0], "HELP")) {
                 if (lun.room != 0x1c && lun.room != 0x1e && lun.room != 0x1f) {
-                    usrptr->substt = 0x15;
+                    usrptr->substt = 21;
                     strcpy(igm.str[8], "\0"); /* (sic) Explicit terminator preserves Borland string pooling. */
                     igm.saved_pos = 0L;
                     igm.saved_input_max = 0L;
@@ -1047,7 +1047,7 @@ int playgame(void)
             }
             if (sameas(margv[0], "MAP")) {
                 viewmap();
-                usrptr->substt = 0x15;
+                usrptr->substt = 21;
                 return 1;
             }
             if (sameas(margv[0], "LIST") && (lun.room == 0x17 || lun.room == 0xd || lun.room == 0xe || lun.room == 0x11 || lun.room == 0x1e || lun.room == 0x20)) {
@@ -1057,12 +1057,12 @@ int playgame(void)
                 return 1;
             }
             if (sameas(margv[0], "BUSY")) {
-                if (!hasstat(0x14)) {
-                    prfmsg(0x48);
-                    givestat(0x14);
+                if (!hasstat(20)) {
+                    prfmsg(72);
+                    givestat(20);
                 } else {
-                    prfmsg(0x49);
-                    removestat(0x14);
+                    prfmsg(73);
+                    removestat(20);
                 }
                 memsave();
                 saveonlinestat(5);
@@ -1070,23 +1070,23 @@ int playgame(void)
                 return 1;
             }
             if (sameas(margv[0], "MODE")) {
-                if (!hasstat(0x15)) {
+                if (!hasstat(21)) {
                     printcolor("\n`5Expert mode is now `$ON. `5Type `#MODE `5to turn it back off.\n");
                     printcolor("`6Menus will no longer be shown so you can play quicker now.\n");
                     printcolor("`6To see a menu in expert mode, you can still use `$? `6to re-display.\n\n");
-                    givestat(0x15);
+                    givestat(21);
                 } else {
                     printcolor("\n`5Expert mode is now `$OFF. `5Type `#MODE `5to turn it back on.\n");
                     printcolor("`6use `$? `6to re-show your menu if needed now.\n\n");
-                    removestat(0x15);
+                    removestat(21);
                 }
                 memsave();
                 showmainprompt();
                 return 1;
             }
             if (sameas(margv[0], "LIST")) {
-                usrptr->substt = 0x15;
-                lun.counter = 0xaL;
+                usrptr->substt = 21;
+                lun.counter = 10L;
                 loadplayer(" ", 4);
                 prfmsg(4);
                 outprf(usrnum);
@@ -1101,38 +1101,38 @@ int playgame(void)
                 if (sameas(margv[0], "T")) {
                     strcpy(text1, colorcode(lun.guard_name, 0));
                     if (!registered || strlen(reg_sysop) < 5 || strlen(reg_bbs) < 5) {
-                        prfmsg(0x50);
+                        prfmsg(80);
                         showmainprompt();
                         return 1;
                     }
                     if (!allow_transfers) {
-                        prfmsg(0x51, text1);
+                        prfmsg(81, text1);
                         showmainprompt();
                         return 1;
                     }
-                    if (!hasstat(0x16)) {
-                        prfmsg(0x52, text1);
+                    if (!hasstat(22)) {
+                        prfmsg(82, text1);
                         showmainprompt();
                         return 1;
                     }
                     printcolor("`3To whom do you wish to transfer Crazy Bucks?\n");
                     printcolor("`9(Enter full or partial name): `$");
-                    usrptr->substt = 0x52;
+                    usrptr->substt = 82;
                     outprf(usrnum);
                     return 1;
                 }
                 if (sameas(margv[0], "D")) {
-                    usrptr->substt = 0x15;
+                    usrptr->substt = 21;
                     viewdaily(1);
                     return 1;
                 }
                 if (sameas(margv[0], "Y")) {
-                    usrptr->substt = 0x15;
+                    usrptr->substt = 21;
                     viewdaily(0);
                     return 1;
                 }
                 if (sameas(margv[0], "C")) {
-                    usrptr->substt = 0x14;
+                    usrptr->substt = 20;
                     lun.room = 6;
                     memsave();
                     displayroom(lun.room);
@@ -1140,7 +1140,7 @@ int playgame(void)
                     return 1;
                 }
                 if (sameas(margv[0], "S")) {
-                    usrptr->substt = 0x14;
+                    usrptr->substt = 20;
                     lun.room = 2;
                     memsave();
                     displayroom(lun.room);
@@ -1150,28 +1150,28 @@ int playgame(void)
                 if (sameas(margv[0], "H")) {
                     if (lun.guard_pay) {
                         strcpy(text1, colorcode(lun.guard_name, 0));
-                        prfmsg(0x24, text1);
+                        prfmsg(36, text1);
                         showmainprompt();
                         return 1;
                     }
-                    usrptr->substt = 0x2c;
+                    usrptr->substt = 44;
                     sprintf(text1, "`@How much will you pay your guard? `4(`50`6=`5nevermind`6, `5%s`6=`5maximum`4): `$", l2as(lun.gold));
                     printcolor(text1);
                     outprf(usrnum);
                     return 1;
                 }
                 if (sameas(margv[0], "M")) {
-                    usrptr->substt = 0x2f;
-                    printcolor(prompt(0x2f));
+                    usrptr->substt = 47;
+                    printcolor(prompt(47));
                     outprf(usrnum);
                     return 1;
                 }
                 if (sameas(margv[0], "G")) {
                     short notch_count;
                     notch_count = lun.notches;
-                    if (notch_count >= 0x32) sprintf(text1, "`6-- You RULE!!! You have `$%s `6notches in our bedpost!!!\n", l2as((long)notch_count));
-                    else if (notch_count >= 0x19) sprintf(text1, "`6-- Excellent! You have `$%s `6bedpost notches now.\n", l2as((long)notch_count));
-                    else if (notch_count >= 0xa) sprintf(text1, "`6-- You player you... you have `$%s `6bedpost notches.\n", l2as((long)notch_count));
+                    if (notch_count >= 50) sprintf(text1, "`6-- You RULE!!! You have `$%s `6notches in our bedpost!!!\n", l2as((long)notch_count));
+                    else if (notch_count >= 25) sprintf(text1, "`6-- Excellent! You have `$%s `6bedpost notches now.\n", l2as((long)notch_count));
+                    else if (notch_count >= 10) sprintf(text1, "`6-- You player you... you have `$%s `6bedpost notches.\n", l2as((long)notch_count));
                     else if (notch_count) sprintf(text1, "`6-- You see `$%s `6notches in your bedpost.\n", l2as((long)notch_count));
                     else sprintf(text1, "`6-- Your bedpost is smooth and bare of any notches.  Hahahahaha!!!\n");
                     printcolor(text1);
@@ -1184,7 +1184,7 @@ int playgame(void)
                         showmainprompt();
                         return 1;
                     }
-                    usrptr->substt = 0x14;
+                    usrptr->substt = 20;
                     lun.room = 3;
                     memsave();
                     displayroom(lun.room);
@@ -1203,20 +1203,20 @@ int playgame(void)
                     prfmsg(9, text1, lun.room_shape, lun.room_color, text3, lun.ceiling_thing, lun.pictured_person, lun.room_adjective);
                     pressenter();
                     outprf(usrnum);
-                    usrptr->substt = 0x15;
+                    usrptr->substt = 21;
                     return 1;
                 }
                 if (sameas(margv[0], "W")) {
                     printcolor("`3To whom do you wish to write mail?\n");
                     printcolor("`9(Enter full or partial name): `$");
-                    usrptr->substt = 0x3f;
+                    usrptr->substt = 63;
                     outprf(usrnum);
                     return 1;
                 }
                 if (sameas(margv[0], "K")) {
-                    printcolor(prompt(0x4d));
+                    printcolor(prompt(77));
                     outprf(usrnum);
-                    usrptr->substt = 0x4d;
+                    usrptr->substt = 77;
                     return 1;
                 }
                 if (sameas(margv[0], "X")) {
@@ -1239,7 +1239,7 @@ int playgame(void)
                     prf("\n\n");
                     pressenter();
                     outprf(usrnum);
-                    usrptr->substt = 0x3b;
+                    usrptr->substt = 59;
                     return 1;
                 }
                 if (sameas(margv[0], "LUN") && haskey(sysop_key)) {
@@ -1249,7 +1249,7 @@ int playgame(void)
                             strcpy(text1, margv[2]);
                             strcpy(input, text1);
                             parsin();
-                            usrptr->substt = 0x21;
+                            usrptr->substt = 33;
                             igm.fight_limit = (long)lun.room;
                             memsave();
                             findplayer(input);
@@ -1277,7 +1277,7 @@ int playgame(void)
                             outprf(usrnum);
                             clrmlt();
                             if (log_day >= 0) {
-                                usrptr->substt = 0x15;
+                                usrptr->substt = 21;
                                 strcpy(igm.str[8], "\0"); /* (sic) Explicit terminator preserves Borland string pooling. */
                                 igm.saved_pos = 0L;
                                 igm.saved_input_max = 0L;
@@ -1292,8 +1292,8 @@ int playgame(void)
                         }
                     }
                     if (margc == 2 && sameto("CONFIG", margv[1])) {
-                        usrptr->substt = 0x14;
-                        lun.room = 0x1f;
+                        usrptr->substt = 20;
+                        lun.room = 31;
                         memsave();
                         displayroom(lun.room);
                         outprf(usrnum);
@@ -1303,7 +1303,7 @@ int playgame(void)
             }
             if (lun.room == 2) {
                 if (sameas(margv[0], "R") || sameas(margv[0], "X")) {
-                    usrptr->substt = 0x14;
+                    usrptr->substt = 20;
                     lun.room = 1;
                     memsave();
                     displayroom(lun.room);
@@ -1317,7 +1317,7 @@ int playgame(void)
                         showmainprompt();
                         return 1;
                     }
-                    lun.room = 0xb;
+                    lun.room = 11;
                     memsave();
                     displayroom(lun.room);
                     outprf(usrnum);
@@ -1347,7 +1347,7 @@ int playgame(void)
                     if (getrandom(1, 9) == 5) {
                         story_number = getrandom(1, 7);
                         sprintf(text1, "lun5data\\lunclo%d.txt", story_number);
-                        usrptr->substt = 0x15;
+                        usrptr->substt = 21;
                         strcpy(igm.str[8], "\0"); /* (sic) Explicit terminator preserves Borland string pooling. */
                         igm.saved_pos = 0L;
                         igm.saved_input_max = 0L;
@@ -1369,23 +1369,23 @@ int playgame(void)
                         if (shadow_weapon < 1) {
                             shadow_weapon = 1;
                         }
-                        if (shadow_weapon > 0xc) {
-                            shadow_weapon = 0xc;
+                        if (shadow_weapon > 12) {
+                            shadow_weapon = 12;
                         }
                         if (shadow_armor < 1) {
                             shadow_armor = 1;
                         }
-                        if (shadow_armor > 0xc) {
-                            shadow_armor = 0xc;
+                        if (shadow_armor > 12) {
+                            shadow_armor = 12;
                         }
-                        strncpy(oth.name, monstername(shadow_weapon), 0x14);
+                        strncpy(oth.name, monstername(shadow_weapon), 20);
                         shadow_hits = getvalue(monminhp(shadow_weapon), 0.25f, 1.0f);
                         shadow_level = shadow_weapon;
                         oth.weapon = shadow_weapon;
                         oth.armor = shadow_armor;
                         oth.level = shadow_level;
                         oth.hits = shadow_hits;
-                        lun.room = 0xa;
+                        lun.room = 10;
                         memsave();
                         displayroom(lun.room);
                         outprf(usrnum);
@@ -1395,7 +1395,7 @@ int playgame(void)
             }
             if (lun.room == 3) {
                 if (sameas(margv[0], "R") || sameas(margv[0], "X")) {
-                    usrptr->substt = 0x14;
+                    usrptr->substt = 20;
                     lun.room = 1;
                     memsave();
                     displayroom(lun.room);
@@ -1407,7 +1407,7 @@ int playgame(void)
                     return 1;
                 }
                 if (sameas(margv[0], "G")) {
-                    usrptr->substt = 0x14;
+                    usrptr->substt = 20;
                     lun.room = 4;
                     memsave();
                     displayroom(lun.room);
@@ -1415,8 +1415,8 @@ int playgame(void)
                     return 1;
                 }
                 if (sameas(margv[0], "S")) {
-                    usrptr->substt = 0x14;
-                    lun.room = 0x15;
+                    usrptr->substt = 20;
+                    lun.room = 21;
                     memsave();
                     displayroom(lun.room);
                     outprf(usrnum);
@@ -1425,23 +1425,23 @@ int playgame(void)
                 if (sameas(margv[0], "B")) {
                     printcolor("`3Which player's room would you like to break into?\n");
                     printcolor("`9(Enter full or partial name): `$");
-                    usrptr->substt = 0x30;
+                    usrptr->substt = 48;
                     outprf(usrnum);
                     return 1;
                 }
                 if (sameas(margv[0], "P")) {
                     printcolor("`3To whom do you wish to write a romantic note?\n");
                     printcolor("`9(Enter full or partial name): `$");
-                    usrptr->substt = 0x4a;
+                    usrptr->substt = 74;
                     outprf(usrnum);
                     return 1;
                 }
                 if (sameas(margv[0], "Y")) {
-                    usrptr->substt = 0x14;
+                    usrptr->substt = 20;
                     if (lun.sex == 'F') {
-                        lun.room = 0x13;
+                        lun.room = 19;
                     } else {
-                        lun.room = 0xf;
+                        lun.room = 15;
                     }
                     memsave();
                     displayroom(lun.room);
@@ -1454,45 +1454,45 @@ int playgame(void)
                             printcolor("\n`9 Using your `3CodeBreaker `9You are able to attempt another escape!\n\n\n");
                             pressenter();
                             removeitem(1);
-                            lun.room = 0x16;
-                            usrptr->substt = 0x15;
+                            lun.room = 22;
+                            usrptr->substt = 21;
                             memsave();
                             outprf(usrnum);
                             return 1;
                         }
-                        prfmsg(0x1f);
+                        prfmsg(31);
                         prf("\n");
                         lun.room = 1;
                         memsave();
                         pressenter();
                         outprf(usrnum);
-                        usrptr->substt = 0x15;
+                        usrptr->substt = 21;
                         return 1;
                     }
-                    usrptr->substt = 0x14;
-                    lun.room = 0x16;
+                    usrptr->substt = 20;
+                    lun.room = 22;
                     memsave();
                     displayroom(lun.room);
                     outprf(usrnum);
                     return 1;
                 }
                 if (sameas(margv[0], "L")) {
-                    usrptr->substt = 0x15;
-                    lun.counter = 0xaL;
+                    usrptr->substt = 21;
+                    lun.counter = 10L;
                     loadplayer(" ", 4);
                     prfmsg(4);
                     outprf(usrnum);
                     return 1;
                 }
                 if (sameas(margv[0], "H")) {
-                    usrptr->substt = 0x15;
+                    usrptr->substt = 21;
                     hallfame();
                     return 1;
                 }
             }
             if (lun.room == 4) {
                 if (sameas(margv[0], "R") || sameas(margv[0], "X")) {
-                    usrptr->substt = 0x14;
+                    usrptr->substt = 20;
                     lun.room = 3;
                     memsave();
                     displayroom(lun.room);
@@ -1500,7 +1500,7 @@ int playgame(void)
                     return 1;
                 }
                 if (sameas(margv[0], "S")) {
-                    usrptr->substt = 0x14;
+                    usrptr->substt = 20;
                     lun.room = 5;
                     memsave();
                     displayroom(lun.room);
@@ -1508,7 +1508,7 @@ int playgame(void)
                     return 1;
                 }
                 if (sameas(margv[0], "N")) {
-                    usrptr->substt = 0x14;
+                    usrptr->substt = 20;
                     lun.room = 9;
                     memsave();
                     displayroom(lun.room);
@@ -1516,16 +1516,16 @@ int playgame(void)
                     return 1;
                 }
                 if (sameas(margv[0], "T")) {
-                    usrptr->substt = 0x14;
-                    lun.room = 0xc;
+                    usrptr->substt = 20;
+                    lun.room = 12;
                     memsave();
                     displayroom(lun.room);
                     outprf(usrnum);
                     return 1;
                 }
                 if (sameas(margv[0], "G")) {
-                    usrptr->substt = 0x14;
-                    lun.room = 0x1d;
+                    usrptr->substt = 20;
+                    lun.room = 29;
                     memsave();
                     displayroom(lun.room);
                     outprf(usrnum);
@@ -1540,7 +1540,7 @@ int playgame(void)
                     char unbeaten_nurse_name[80];
                     next_level_exp = uptonext(lun.level);
                     exp_needed = 0L;
-                    if (lun.level >= 0xc) {
+                    if (lun.level >= 12) {
                         printcolor("`9No way... she looks way too mean to mess with...\n");
                         outprf(usrnum);
                         showmainprompt();
@@ -1552,7 +1552,7 @@ int playgame(void)
                     if (exp_needed > 0L) {
                         strcpy(exp_needed_text, l2as(exp_needed));
                         strcpy(unbeaten_nurse_name, nursename(lun.level));
-                        prfmsg(0x1e, unbeaten_nurse_name, exp_needed_text);
+                        prfmsg(30, unbeaten_nurse_name, exp_needed_text);
                         showmainprompt();
                         return 1;
                     }
@@ -1563,17 +1563,17 @@ int playgame(void)
                         return 1;
                     }
                     if (lun.level >= 5 && !haskey(level_key) && !sameas(level_key, "DISABLE")) {
-                        prfmsg(0x4c);
+                        prfmsg(76);
                         showmainprompt();
                         return 1;
                     }
                     lun.level++;
-                    if (lun.level > 0xc) {
-                        lun.level = 0xc;
+                    if (lun.level > 12) {
+                        lun.level = 12;
                     }
                     saveonlinestat(2);
                     strcpy(number_text, l2as((long)lun.level));
-                    prfmsg(0x23, nurse_name, number_text);
+                    prfmsg(35, nurse_name, number_text);
                     fseek(today_file, 0L, 2);
                     fprintf(today_file, "`!%s`h`( `3attacked `@%s`3`h`( and went up to level `$%s`2!\n", lun.name, nurse_name, number_text);
                     fprintf(today_file, "%s\n", "`8                -=\360=-`4=\360=-=\360=-=\360=-=\360=-=\360=-=\360=-=\360=-=\360=-=\360=`8-=\360=-");
@@ -1584,7 +1584,7 @@ int playgame(void)
             }
             if (lun.room == 5) {
                 if (sameas(margv[0], "R") || sameas(margv[0], "X")) {
-                    usrptr->substt = 0x14;
+                    usrptr->substt = 20;
                     lun.room = 4;
                     memsave();
                     displayroom(lun.room);
@@ -1592,7 +1592,7 @@ int playgame(void)
                     return 1;
                 }
                 if (sameas(margv[0], "B")) {
-                    usrptr->substt = 0x14;
+                    usrptr->substt = 20;
                     lun.room = 7;
                     memsave();
                     displayroom(lun.room);
@@ -1612,19 +1612,19 @@ int playgame(void)
                     strcpy(weapon_name, getwepname(lun.weapon));
                     sprintf(text1, "`@Your %s is worth $%s to me, `5Socrates states.\n", weapon_name, l2as(sale_price));
                     printcolor(text1);
-                    strcpy(text1, prompt(0x32));
+                    strcpy(text1, prompt(50));
                     printcolor(text1);
                     lun.amount = sale_price;
                     strcpy(lun.search, weapon_name);
                     memsave();
-                    usrptr->substt = 0x32;
+                    usrptr->substt = 50;
                     outprf(usrnum);
                     return 1;
                 }
             }
             if (lun.room == 6) {
                 if (sameas(margv[0], "R") || sameas(margv[0], "X")) {
-                    usrptr->substt = 0x14;
+                    usrptr->substt = 20;
                     lun.room = 1;
                     memsave();
                     displayroom(lun.room);
@@ -1633,20 +1633,20 @@ int playgame(void)
                 }
                 if (sameas(margv[0], "D")) {
                     printcolor("`6Deposit how much into your stash? (1=ALL): ");
-                    usrptr->substt = 0x28;
+                    usrptr->substt = 40;
                     outprf(usrnum);
                     return 1;
                 }
                 if (sameas(margv[0], "W")) {
                     printcolor("`6Withdraw how much from your stash? (1=ALL): ");
-                    usrptr->substt = 0x2a;
+                    usrptr->substt = 42;
                     outprf(usrnum);
                     return 1;
                 }
             }
             if (lun.room == 7) {
                 if (sameas(margv[0], "Q") || sameas(margv[0], "R") || sameas(margv[0], "X")) {
-                    usrptr->substt = 0x14;
+                    usrptr->substt = 20;
                     lun.room = 5;
                     memsave();
                     displayroom(lun.room);
@@ -1660,10 +1660,10 @@ int playgame(void)
                     char weapon_use[80];
                     strcpy(line_buf, margv[0]);
                     weapon_choice = line_buf[0];
-                    if (weapon_choice >= 0x61) {
-                        weapon_choice -= 0x20;
+                    if (weapon_choice >= 97) {
+                        weapon_choice -= 32;
                     }
-                    weapon_choice -= 0x40;
+                    weapon_choice -= 64;
                     if (weapon_choice >= 1 && weapon_choice <= 0xc) {
                         price = weaponcost(weapon_choice);
                         if (lun.weapon) {
@@ -1680,10 +1680,10 @@ int playgame(void)
                         lun.gold -= price;
                         strcpy(weapon_name, getwepname(lun.weapon));
                         strcpy(weapon_use, getwepuse(lun.weapon));
-                        prfmsg(0xa, weapon_name, weapon_use);
+                        prfmsg(10, weapon_name, weapon_use);
                         prf("\n");
                         pressenter();
-                        usrptr->substt = 0x15;
+                        usrptr->substt = 21;
                         lun.room = 4;
                         memsave();
                         outprf(usrnum);
@@ -1693,7 +1693,7 @@ int playgame(void)
             }
             if (lun.room == 8) {
                 if (sameas(margv[0], "Q") || sameas(margv[0], "R") || sameas(margv[0], "X")) {
-                    usrptr->substt = 0x14;
+                    usrptr->substt = 20;
                     lun.room = 9;
                     memsave();
                     displayroom(lun.room);
@@ -1707,10 +1707,10 @@ int playgame(void)
                     char armor_use[80];
                     strcpy(line_buf, margv[0]);
                     armor_choice = line_buf[0];
-                    if (armor_choice >= 0x61) {
-                        armor_choice -= 0x20;
+                    if (armor_choice >= 97) {
+                        armor_choice -= 32;
                     }
-                    armor_choice -= 0x40;
+                    armor_choice -= 64;
                     if (armor_choice >= 1 && armor_choice <= 0xc) {
                         price = weaponcost(armor_choice);
                         if (lun.armor) {
@@ -1727,10 +1727,10 @@ int playgame(void)
                         lun.gold -= price;
                         strcpy(armor_name, getdefname(lun.armor));
                         strcpy(armor_use, getdefuse(lun.armor));
-                        prfmsg(0xb, armor_name, armor_use);
+                        prfmsg(11, armor_name, armor_use);
                         prf("\n");
                         pressenter();
-                        usrptr->substt = 0x15;
+                        usrptr->substt = 21;
                         lun.room = 4;
                         memsave();
                         outprf(usrnum);
@@ -1740,7 +1740,7 @@ int playgame(void)
             }
             if (lun.room == 9) {
                 if (sameas(margv[0], "R") || sameas(margv[0], "X")) {
-                    usrptr->substt = 0x14;
+                    usrptr->substt = 20;
                     lun.room = 4;
                     memsave();
                     displayroom(lun.room);
@@ -1748,7 +1748,7 @@ int playgame(void)
                     return 1;
                 }
                 if (sameas(margv[0], "B")) {
-                    usrptr->substt = 0x14;
+                    usrptr->substt = 20;
                     lun.room = 8;
                     memsave();
                     displayroom(lun.room);
@@ -1768,19 +1768,19 @@ int playgame(void)
                     strcpy(armor_name, getdefname(lun.armor));
                     sprintf(text1, "`@Your %s eez worth $%s to me, `5Napoleon states.\n", armor_name, l2as(sale_price));
                     printcolor(text1);
-                    strcpy(text1, prompt(0x33));
+                    strcpy(text1, prompt(51));
                     printcolor(text1);
                     lun.amount = sale_price;
                     strcpy(lun.search, armor_name);
                     memsave();
-                    usrptr->substt = 0x33;
+                    usrptr->substt = 51;
                     outprf(usrnum);
                     return 1;
                 }
             }
-            if (lun.room == 0xa) {
+            if (lun.room == 10) {
                 if (sameas(margv[0], "R") || sameas(margv[0], "X")) {
-                    usrptr->substt = 0x14;
+                    usrptr->substt = 20;
                     lun.room = 2;
                     memsave();
                     displayroom(lun.room);
@@ -1803,23 +1803,23 @@ int playgame(void)
                     if (fight_result > 0) {
                         lun.room = 2;
                         memsave();
-                        usrptr->substt = 0x15;
+                        usrptr->substt = 21;
                         outprf(usrnum);
                         return 1;
                     }
                     memsave();
-                    usrptr->substt = 0x3a;
+                    usrptr->substt = 58;
                     prf("\n");
                     pressenter();
                     outprf(usrnum);
                     return 1;
                 }
             }
-            if (lun.room == 0xc) {
+            if (lun.room == 12) {
                 int verb_chosen;
                 verb_chosen = 0;
                 if (sameas(margv[0], "Q") || sameas(margv[0], "R") || sameas(margv[0], "X")) {
-                    usrptr->substt = 0x14;
+                    usrptr->substt = 20;
                     lun.room = 4;
                     memsave();
                     displayroom(lun.room);
@@ -1827,10 +1827,10 @@ int playgame(void)
                     return 1;
                 }
                 if (margc == 2 && sameas(margv[0], "LIV") && sameas(margv[1], "TYLER")) {
-                    if (hasstat(0x12)) {
+                    if (hasstat(18)) {
                         printcolor("\n`9Something cool just happened...\n\n");
-                        lun.stats[15] = 0x30;
-                        removestat(0x12);
+                        lun.stats[15] = 48;
+                        removestat(18);
                         memsave();
                         showmainprompt();
                         return 1;
@@ -1877,15 +1877,15 @@ int playgame(void)
                 }
                 if (verb_chosen) {
                     memsave();
-                    usrptr->substt = 0x38;
-                    printcolor(prompt(0x38));
+                    usrptr->substt = 56;
+                    printcolor(prompt(56));
                     outprf(usrnum);
                     return 1;
                 }
             }
-            if (lun.room == 0xd) {
+            if (lun.room == 13) {
                 if (sameas(margv[0], "R") || sameas(margv[0], "X")) {
-                    usrptr->substt = 0x14;
+                    usrptr->substt = 20;
                     lun.room = 3;
                     memsave();
                     displayroom(lun.room);
@@ -1904,25 +1904,25 @@ int playgame(void)
                     }
                     if (!hasstat(6)) {
                         strcpy(text1, colorcode(oth.name, 0));
-                        prfmsg(0x14, text1, text1, text1);
+                        prfmsg(20, text1, text1, text1);
                         prf("\n");
                         pressenter();
-                        usrptr->substt = 0x15;
+                        usrptr->substt = 21;
                         lun.room = 3;
                         memsave();
                         outprf(usrnum);
                         return 1;
                     }
                     if (used_doll) {
-                        usrptr->substt = 0x15;
-                        lun.room = 0x11;
+                        usrptr->substt = 21;
+                        lun.room = 17;
                         memsave();
                         pressenter();
                         outprf(usrnum);
                         return 1;
                     }
-                    usrptr->substt = 0x14;
-                    lun.room = 0x11;
+                    usrptr->substt = 20;
+                    lun.room = 17;
                     memsave();
                     displayroom(lun.room);
                     outprf(usrnum);
@@ -1930,7 +1930,7 @@ int playgame(void)
                 }
                 if (sameas(margv[0], "G")) {
                     strcpy(text1, colorcode(oth.name, 0));
-                    prfmsg(0x18, text1, oth.notches);
+                    prfmsg(24, text1, oth.notches);
                     showmainprompt();
                     return 1;
                 }
@@ -1950,14 +1950,14 @@ int playgame(void)
                         strcpy(adjective_article, "an ");
                     }
                     if (oth.sex == 'M') {
-                        prfmsg(0x20, text1, text1, text1, text3, oth.room_shape, oth.room_color, text1, text2, oth.ceiling_thing, text1, oth.pictured_person, text1, adjective_article, oth.room_adjective);
+                        prfmsg(32, text1, text1, text1, text3, oth.room_shape, oth.room_color, text1, text2, oth.ceiling_thing, text1, oth.pictured_person, text1, adjective_article, oth.room_adjective);
                     }
                     if (oth.sex == 'F') {
-                        prfmsg(0x21, text1, text1, text1, text3, oth.room_shape, oth.room_color, text1, text2, oth.ceiling_thing, text1, oth.pictured_person, text1, adjective_article, oth.room_adjective);
+                        prfmsg(33, text1, text1, text1, text3, oth.room_shape, oth.room_color, text1, text2, oth.ceiling_thing, text1, oth.pictured_person, text1, adjective_article, oth.room_adjective);
                     }
                     pressenter();
                     outprf(usrnum);
-                    usrptr->substt = 0x15;
+                    usrptr->substt = 21;
                     return 1;
                 }
                 if (sameas(margv[0], "A")) {
@@ -1965,7 +1965,7 @@ int playgame(void)
                     user_online = instat(oth.userid, lunatix_state);
                     if (user_online) {
                         strcpy(text1, colorcode(oth.name, 0));
-                        prfmsg(0x33, text1, text1);
+                        prfmsg(51, text1, text1);
                         showmainprompt();
                         return 1;
                     }
@@ -1997,22 +1997,22 @@ int playgame(void)
                         strcpy(lun.entry, "nothing");
                     }
                     memsave();
-                    strcpy(text1, prompt(0x37));
+                    strcpy(text1, prompt(55));
                     printcolor(text1);
-                    usrptr->substt = 0x37;
+                    usrptr->substt = 55;
                     outprf(usrnum);
                     return 1;
                 }
             }
-            if (lun.room == 0xe) {
+            if (lun.room == 14) {
                 user_online = instat(oth.userid, lunatix_state);
                 if (user_online) {
                     lun.room = 3;
                     lun.hits = 1;
                     memsave();
-                    usrptr->substt = 0x15;
+                    usrptr->substt = 21;
                     strcpy(text2, colorcode(oth.name, 0));
-                    prfmsg(0x34, text2);
+                    prfmsg(52, text2);
                     pressenter();
                     outprf(usrnum);
                     return 1;
@@ -2022,7 +2022,7 @@ int playgame(void)
                     fprintf(today_file, "`5%s`h`( `@broke into `5%s`h`('s`@ room today! The mighty power of\n", lun.name, oth.name);
                     fprintf(today_file, "`5%s`h`(, `@however, prevailed, and `5%s`h`( `@ran away scared!\n", oth.name, lun.name);
                     fprintf(today_file, "%s\n", "`8                -=\360=-`4=\360=-=\360=-=\360=-=\360=-=\360=-=\360=-=\360=-=\360=-=\360=`8-=\360=-");
-                    usrptr->substt = 0x14;
+                    usrptr->substt = 20;
                     lun.room = 3;
                     memsave();
                     displayroom(lun.room);
@@ -2045,22 +2045,22 @@ int playgame(void)
                     if (fight_result > 0) {
                         lun.room = 3;
                         memsave();
-                        usrptr->substt = 0x15;
+                        usrptr->substt = 21;
                         outprf(usrnum);
                         return 1;
                     }
                     memsave();
-                    usrptr->substt = 0x3a;
+                    usrptr->substt = 58;
                     prf("\n");
                     pressenter();
                     outprf(usrnum);
                     return 1;
                 }
             }
-            if (lun.room == 0x11) {
+            if (lun.room == 17) {
                 if (sameas(margv[0], "Q") || sameas(margv[0], "R") || sameas(margv[0], "X")) {
-                    usrptr->substt = 0x14;
-                    lun.room = 0xd;
+                    usrptr->substt = 20;
+                    lun.room = 13;
                     memsave();
                     displayroom(lun.room);
                     outprf(usrnum);
@@ -2073,18 +2073,18 @@ int playgame(void)
                     prank_choice = 0;
                     strcpy(line_buf, margv[0]);
                     prank_choice = line_buf[0];
-                    prank_choice -= 0x30;
+                    prank_choice -= 48;
                     if (prank_choice >= 1 && prank_choice <= 9) {
                         removestat(6);
                         memsave();
                         strcpy(text1, colorcode(oth.name, 0));
                         roll = getrandom(1, 3);
                         if (roll != 1) {
-                            prfmsg(0x1b, text1, text1);
+                            prfmsg(27, text1, text1);
                             prf("\n");
                             pressenter();
-                            usrptr->substt = 0x15;
-                            lun.room = 0xd;
+                            usrptr->substt = 21;
+                            lun.room = 13;
                             memsave();
                             outprf(usrnum);
                             return 1;
@@ -2127,10 +2127,10 @@ int playgame(void)
                             givestat(5);
                         }
                         strcpy(text1, colorcode(oth.name, 0));
-                        prfmsg(0x15, text1);
+                        prfmsg(21, text1);
                         prf("\n");
                         pressenter();
-                        usrptr->substt = 0x15;
+                        usrptr->substt = 21;
                         lun.room = 3;
                         memsave();
                         outprf(usrnum);
@@ -2140,7 +2140,7 @@ int playgame(void)
             }
             if (lun.room == 0xf || lun.room == 0x13) {
                 if (sameas(margv[0], "R") || sameas(margv[0], "X")) {
-                    usrptr->substt = 0x14;
+                    usrptr->substt = 20;
                     lun.room = 3;
                     memsave();
                     displayroom(lun.room);
@@ -2157,9 +2157,9 @@ int playgame(void)
                     if (lun.sex == 'F') {
                         strcpy(nurse_name, "Todd");
                     }
-                    prfmsg(0x41, nurse_name, color_mark, color_mark, color_mark, color_mark, color_mark, color_mark, color_mark, color_mark, color_mark, color_mark, color_mark, color_mark, color_mark, color_mark, color_mark, color_mark, 0x25, color_mark, color_mark, color_mark, color_mark, plain_name, color_mark, color_mark, color_mark, color_mark, color_mark, color_mark);
+                    prfmsg(65, nurse_name, color_mark, color_mark, color_mark, color_mark, color_mark, color_mark, color_mark, color_mark, color_mark, color_mark, color_mark, color_mark, color_mark, color_mark, color_mark, color_mark, 37, color_mark, color_mark, color_mark, color_mark, plain_name, color_mark, color_mark, color_mark, color_mark, color_mark, color_mark);
                     pressenter();
-                    usrptr->substt = 0x15;
+                    usrptr->substt = 21;
                     memsave();
                     outprf(usrnum);
                     return 1;
@@ -2171,16 +2171,16 @@ int playgame(void)
                             pressenter();
                             removeitem(2);
                             lun.room++;
-                            usrptr->substt = 0x15;
+                            usrptr->substt = 21;
                             memsave();
                             outprf(usrnum);
                             return 1;
                         }
                         if (lun.sex == 'M') {
-                            prfmsg(0xe);
+                            prfmsg(14);
                         }
                         if (lun.sex == 'F') {
-                            prfmsg(0x11);
+                            prfmsg(17);
                         }
                         showmainprompt();
                         return 1;
@@ -2204,7 +2204,7 @@ int playgame(void)
                     }
                     removestat(3);
                     prf("\n");
-                    strncpy(text1, randomline("lun5data\\luncrazy.txt"), 0x4f);
+                    strncpy(text1, randomline("lun5data\\luncrazy.txt"), 79);
                     printcolor(text1);
                     roll = getrandom(1, 2);
                     if (roll == 2) {
@@ -2289,9 +2289,9 @@ int playgame(void)
                         showmainprompt();
                         return 1;
                     }
-                    strcpy(text1, prompt(0x3c));
+                    strcpy(text1, prompt(60));
                     printcolor(text1);
-                    usrptr->substt = 0x3c;
+                    usrptr->substt = 60;
                     memsave();
                     outprf(usrnum);
                     return 1;
@@ -2330,12 +2330,12 @@ int playgame(void)
                     flirt_choice = 6;
                 }
                 if (sameas(margv[0], "Q") || sameas(margv[0], "R") || sameas(margv[0], "X")) {
-                    usrptr->substt = 0x14;
+                    usrptr->substt = 20;
                     if (lun.sex == 'F') {
-                        lun.room = 0x13;
+                        lun.room = 19;
                     }
                     if (lun.sex == 'M') {
-                        lun.room = 0xf;
+                        lun.room = 15;
                     }
                     memsave();
                     displayroom(lun.room);
@@ -2344,10 +2344,10 @@ int playgame(void)
                 }
                 if (flirt_choice > lun.nurse_step) {
                     if (lun.sex == 'M') {
-                        prfmsg(0xf);
+                        prfmsg(15);
                     }
                     if (lun.sex == 'F') {
-                        prfmsg(0x10);
+                        prfmsg(16);
                     }
                     lun.nurse_step--;
                     if (lun.nurse_step < 1) {
@@ -2355,12 +2355,12 @@ int playgame(void)
                     }
                     prf("\n");
                     pressenter();
-                    usrptr->substt = 0x15;
+                    usrptr->substt = 21;
                     if (lun.sex == 'F') {
-                        lun.room = 0x13;
+                        lun.room = 19;
                     }
                     if (lun.sex == 'M') {
-                        lun.room = 0xf;
+                        lun.room = 15;
                     }
                     removestat(5);
                     memsave();
@@ -2375,21 +2375,21 @@ int playgame(void)
                 }
                 if (flirt_choice && flirt_choice < 6) {
                     if (lun.sex == 'M') {
-                        prfmsg(0x12);
+                        prfmsg(18);
                     } else {
-                        prfmsg(0x13);
+                        prfmsg(19);
                     }
                     if (lun.nurse_step == flirt_choice) {
                         lun.nurse_step++;
                     }
                     prf("\n");
                     pressenter();
-                    usrptr->substt = 0x15;
+                    usrptr->substt = 21;
                     if (lun.sex == 'F') {
-                        lun.room = 0x13;
+                        lun.room = 19;
                     }
                     if (lun.sex == 'M') {
-                        lun.room = 0xf;
+                        lun.room = 15;
                     }
                     lun.hits = getmaxhits(lun.level);
                     removestat(5);
@@ -2397,7 +2397,7 @@ int playgame(void)
                     outprf(usrnum);
                     return 1;
                 }
-                reward_factor = getrandom(4, 0xf);
+                reward_factor = getrandom(4, 15);
                 gold_gain = getlongvalue((goldfromeach(lun.level) * (long)reward_factor), 0.5f, 1.0f);
                 exp_gain = getlongvalue((expfromeach(lun.level) * (long)reward_factor), 0.5f, 1.0f);
                 lun.gold += gold_gain;
@@ -2408,12 +2408,12 @@ int playgame(void)
                 strcpy(exp_text, l2as(exp_gain));
                 if (lun.sex == 'M') {
                     strcpy(text1, "Kandi");
-                    prfmsg(0x16, text1, text1, text1, factor_text, gold_text, exp_text);
-                    lun.room = 0xf;
+                    prfmsg(22, text1, text1, text1, factor_text, gold_text, exp_text);
+                    lun.room = 15;
                 } else {
                     strcpy(text1, "Todd");
-                    prfmsg(0x17, text1, text1, text1, factor_text, gold_text, exp_text);
-                    lun.room = 0x13;
+                    prfmsg(23, text1, text1, text1, factor_text, gold_text, exp_text);
+                    lun.room = 19;
                 }
                 sprintf(text3, "Nurse %s", text1);
                 fseek(today_file, 0L, 2);
@@ -2425,13 +2425,13 @@ int playgame(void)
                 memsave();
                 prf("\n");
                 pressenter();
-                usrptr->substt = 0x15;
+                usrptr->substt = 21;
                 outprf(usrnum);
                 return 1;
             }
-            if (lun.room == 0x15) {
+            if (lun.room == 21) {
                 if (sameas(margv[0], "Q") || sameas(margv[0], "R") || sameas(margv[0], "X")) {
-                    usrptr->substt = 0x14;
+                    usrptr->substt = 20;
                     lun.room = 3;
                     memsave();
                     displayroom(lun.room);
@@ -2451,35 +2451,35 @@ int playgame(void)
                     roll = 1;
                     used_rope = 0;
                     if (!hasstat(0xb) && hasitem(0x11)) {
-                        removeitem(0x11);
-                        givestat(0xb);
+                        removeitem(17);
+                        givestat(11);
                         printcolor("\n`9Using the `!ROPE `9you set a booby trap for Dr. Hammer and attempt to\n");
                         printcolor("`9create another potion. But it might not work...\n\n");
                         used_rope = 1;
                     }
-                    if (!hasstat(0xb)) {
+                    if (!hasstat(11)) {
                         printcolor("\n`0LEAVE THE CHEMICALS ALONE!`2 at least until tomorrow.\n\n");
                         showmainprompt();
                         return 1;
                     }
                     roll = getrandom(1, 3);
-                    removestat(0xb);
+                    removestat(11);
                     if (roll == 2) {
                         printcolor("`2\nAs you are mixing chemicals together, Dr. Hammer sneaks up behind you!\n");
                         printcolor("`2Quickly you scurry back out into the hallway.\n\n");
                         pressenter();
                         lun.room = 3;
                         memsave();
-                        usrptr->substt = 0x15;
+                        usrptr->substt = 21;
                         outprf(usrnum);
                         return 1;
                     }
-                    lun.room = getrandom(0x18, 0x1b);
+                    lun.room = getrandom(24, 27);
                     memsave();
                     if (used_rope) {
                         prf("\n");
                         pressenter();
-                        usrptr->substt = 0x15;
+                        usrptr->substt = 21;
                         outprf(usrnum);
                         return 1;
                     }
@@ -2488,16 +2488,16 @@ int playgame(void)
                     return 1;
                 }
             }
-            if (lun.room == 0x16) {
+            if (lun.room == 22) {
                 int digit_index;
                 int has_bad_digit;
                 int correct_digits;
                 unsigned char bad_digit;
                 has_bad_digit = 0;
                 correct_digits = 0;
-                bad_digit = 0x2a;
+                bad_digit = 42;
                 if (sameas(margv[0], "Q") || sameas(margv[0], "R") || sameas(margv[0], "X")) {
-                    usrptr->substt = 0x14;
+                    usrptr->substt = 20;
                     lun.room = 3;
                     memsave();
                     displayroom(lun.room);
@@ -2541,20 +2541,20 @@ int playgame(void)
                     printcolor(text1);
                     prf("\n");
                     pressenter();
-                    usrptr->substt = 0x15;
+                    usrptr->substt = 21;
                     lun.room = 3;
                     memsave();
                     outprf(usrnum);
                     return 1;
                 }
                 strcpy(lun.flags, newcode());
-                if (lun.level < 0xc) {
-                    prfmsg(0x22, lun.search);
+                if (lun.level < 12) {
+                    prfmsg(34, lun.search);
                     lun.hammer_wins++;
                     givestat(4);
                     prf("\n");
                     pressenter();
-                    usrptr->substt = 0x15;
+                    usrptr->substt = 21;
                     lun.room = 3;
                     memsave();
                     outprf(usrnum);
@@ -2563,7 +2563,7 @@ int playgame(void)
                 lun.escapes++;
                 escaped(lun.escapes);
                 if (allow_winner && lun.escapes >= 3) {
-                    prfmsg(0x39);
+                    prfmsg(57);
                     fclose(save_file);
                     if ((save_file = fopen("cwdlsave.dat", "wb")) == 0) {
                         catastro("The \"CWDLSAVE.DAT\" player save file could not RESET!");
@@ -2597,38 +2597,38 @@ int playgame(void)
                     game_won = 1;
                     strcpy(last_player, lun.name);
                     strcpy(last_time, make_time());
-                    usrptr->substt = 0x4e;
-                    rtkick(0x708, game_just_won);
+                    usrptr->substt = 78;
+                    rtkick(1800, game_just_won);
                     return 1;
                 }
-                prfmsg(0x38);
+                prfmsg(56);
                 printcolor("`#   Please press <enter> ");
-                lun.gold = 0xc8L;
+                lun.gold = 200L;
                 lun.bank = 0L;
                 strcpy(lun.flags, newcode());
                 lun.weapon = 0;
                 lun.armor = 0;
-                lun.hits = 0x14;
+                lun.hits = 20;
                 lun.exp = 0L;
                 lun.level = 1;
                 lun.shadow_fights = closet_fights;
                 lun.patient_fights = player_fights;
                 lun.guard_pay = 0L;
                 lun.loan = 0L;
-                lun.stats[14] = 0x30;
-                lun.stats[15] = 0x30;
+                lun.stats[14] = 48;
+                lun.stats[15] = 48;
                 lun.stats[19] = 0;
                 givestat(1);
                 givestat(2);
                 givestat(3);
-                givestat(0xb);
+                givestat(11);
                 givestat(5);
                 givestat(6);
                 givestat(7);
                 givestat(8);
-                givestat(0x10);
-                givestat(0x16);
-                for (my_damage = 0; my_damage <= 0x12; my_damage++) {
+                givestat(16);
+                givestat(22);
+                for (my_damage = 0; my_damage <= 18; my_damage++) {
                     removeitem(level_under);
                 }
                 lun.room = 3;
@@ -2636,15 +2636,15 @@ int playgame(void)
                 saveonlinestat(2);
                 savegame(0);
                 outprf(usrnum);
-                usrptr->substt = 0x15;
+                usrptr->substt = 21;
                 return 1;
             }
-            if (lun.room == 0x17) {
+            if (lun.room == 23) {
                 if (margc == 1 && (sameas(margv[0], "SEND") || sameas(margv[0], "X") || sameas(margv[0], "/S"))) {
                     if (lun.scan_mode) {
                         writemail(lun.id, oth.id, lun.name, 3);
                     }
-                    usrptr->substt = 0x14;
+                    usrptr->substt = 20;
                     lun.room = 1;
                     memsave();
                     displayroom(lun.room);
@@ -2672,7 +2672,7 @@ int playgame(void)
                     printcolor("\n`3Due to space limitations in the hospital's post office, that will be\n");
                     printcolor("`3the last line you may send today. Sorry. Write more tomorrow!\n\n");
                 }
-                strncpy(text1, input, 0x4d);
+                strncpy(text1, input, 77);
                 writemail(lun.id, oth.id, text1, 1);
                 showmainprompt();
                 return 1;
@@ -2686,7 +2686,7 @@ int playgame(void)
                 if (sameas(margv[0], "O")) {
                     printcolor("`3To which player would you like to donate this potion?\n");
                     printcolor("`9(Enter full or partial name): `$");
-                    usrptr->substt = 0x42;
+                    usrptr->substt = 66;
                     outprf(usrnum);
                     return 1;
                 }
@@ -2700,14 +2700,14 @@ int playgame(void)
                     potion_room = lun.room;
                     if (potion_room == 0x18 && outcome == 1) {
                         printcolor("`^\nThe LIFE potion is GOOD!!!!\n");
-                        givestat(0xa);
+                        givestat(10);
                         memsave();
                     }
                     if (potion_room == 0x18 && outcome == 2) {
                         printcolor("`^\nYou have made a DEATH potion!!!!\n");
                         lun.hits = 0;
                         gold_lost = (lun.gold / 2L);
-                        exp_lost = (lun.exp / 0xaL);
+                        exp_lost = (lun.exp / 10L);
                         lun.gold -= gold_lost;
                         if (lun.gold < 0L) {
                             lun.gold = 0L;
@@ -2724,7 +2724,7 @@ int playgame(void)
                         fprintf(today_file, "`!%s`h`( `3killed `!%s`h`( `3with a `^death potion!\n", lun.name, text2);
                         fprintf(today_file, "%s\n", "`8                -=\360=-`4=\360=-=\360=-=\360=-=\360=-=\360=-=\360=-=\360=-=\360=-=\360=`8-=\360=-");
                         memsave();
-                        usrptr->substt = 0x3a;
+                        usrptr->substt = 58;
                         prf("\n");
                         pressenter();
                         outprf(usrnum);
@@ -2778,12 +2778,12 @@ int playgame(void)
                     pressenter();
                     lun.room = 3;
                     memsave();
-                    usrptr->substt = 0x15;
+                    usrptr->substt = 21;
                     outprf(usrnum);
                     return 1;
                 }
             }
-            if (lun.room == 0x1c) {
+            if (lun.room == 28) {
                 int used_pass;
                 int menu_choice;
                 int trip_count;
@@ -2794,7 +2794,7 @@ int playgame(void)
                     menu_choice = 0;
 #endif
                     if (sameas(margv[0], "Q") || sameas(margv[0], "R") || sameas(margv[0], "X")) {
-                        usrptr->substt = 0x14;
+                        usrptr->substt = 20;
                         lun.room = 3;
                         memsave();
                         displayroom(lun.room);
@@ -2821,9 +2821,9 @@ int playgame(void)
                             lun.stats[19] = 0;
                         }
                         if (trip_count >= 5 && lun.stats[19] >= bonus_trips) {
-                            if (hasitem(0xa)) {
+                            if (hasitem(10)) {
                                 used_pass = 1;
-                                removeitem(0xa);
+                                removeitem(10);
                                 memsave();
                                 savegame(0);
                             } else {
@@ -2846,13 +2846,13 @@ int playgame(void)
                             catastro("the LUNATIX IGM DATA file could not be used!");
                         }
                         for (trip_count = 1; trip_count <= menu_choice; trip_count++) {
-                            file_text = fgets(text1, 0xfa, work_file);
+                            file_text = fgets(text1, 250, work_file);
                         }
                         strcpy(line_buf, text1);
                         fclose(work_file);
                         sprintf(text2, "LUN5ELEV\\%s", line_buf);
                         strcpy(text2, absolute(text2));
-                        usrptr->substt = 0x51;
+                        usrptr->substt = 81;
                         text_after();
                         memsave();
                         goigm(text2, "\0", 1); /* (sic) Explicit terminator preserves Borland string pooling. */
@@ -2883,23 +2883,23 @@ int playgame(void)
                         strcpy(igm.label, text1);
                         igm.mode = 1;
                         memsave();
-                        btuinj(usrnum, 0xf0);
-                        usrptr->substt = 0x1b;
+                        btuinj(usrnum, 240);
+                        usrptr->substt = 27;
                         return 1;
                     }
                 }
                 if (!igm.choices) {
                     rstrin();
-                    strncpy(igm.str[1], input, 0x19);
+                    strncpy(igm.str[1], input, 25);
                     memsave();
-                    btuinj(usrnum, 0xf0);
-                    usrptr->substt = 0x1b;
+                    btuinj(usrnum, 240);
+                    usrptr->substt = 27;
                     return 1;
                 }
             }
-            if (lun.room == 0x1d) {
+            if (lun.room == 29) {
                 if (sameas(margv[0], "R") || sameas(margv[0], "X")) {
-                    usrptr->substt = 0x14;
+                    usrptr->substt = 20;
                     lun.room = 4;
                     memsave();
                     displayroom(lun.room);
@@ -2915,38 +2915,38 @@ int playgame(void)
                         showmainprompt();
                         return 1;
                     }
-                    printcolor(prompt(0x46));
+                    printcolor(prompt(70));
                     outprf(usrnum);
-                    usrptr->substt = 0x46;
+                    usrptr->substt = 70;
                     memsave();
                     return 1;
                 }
                 if (sameas(margv[0], "P")) {
                     if (!lun.loan) {
-                        prfmsg(0x3e);
+                        prfmsg(62);
                         showmainprompt();
                         return 1;
                     }
                     if (lun.gold < lun.loan) {
                         strcpy(text1, l2as(lun.gold));
                         strcpy(text2, l2as(lun.loan));
-                        prfmsg(0x3f, text1, text2);
+                        prfmsg(63, text1, text2);
                         showmainprompt();
                         return 1;
                     }
                     strcpy(text1, l2as(lun.loan));
-                    prfmsg(0x40, text1);
+                    prfmsg(64, text1);
                     lun.gold -= lun.loan;
                     lun.loan = 0L;
-                    lun.stats[14] = 0x30;
+                    lun.stats[14] = 48;
                     memsave();
                     showmainprompt();
                     return 1;
                 }
             }
-            if (lun.room == 0x1e) {
+            if (lun.room == 30) {
                 if (sameas(margv[0], "R") || sameas(margv[0], "X")) {
-                    usrptr->substt = 0x14;
+                    usrptr->substt = 20;
                     lun.room = igm.fight_limit;
                     memsave();
                     displayroom(lun.room);
@@ -2954,7 +2954,7 @@ int playgame(void)
                     return 1;
                 }
                 if (sameas(margv[0], "SAVE")) {
-                    usrptr->substt = 0x14;
+                    usrptr->substt = 20;
                     user_online = instat(oth.userid, lunatix_state);
                     if (user_online) {
                         printcolor("\n`9The player is currently IN Lunatix. Please ask them to leave\n");
@@ -2982,16 +2982,16 @@ int playgame(void)
                     return 1;
                 }
                 igm.mode = user_online;
-                usrptr->substt = 0x48;
+                usrptr->substt = 72;
                 showedithelp(user_online);
                 setinputlen((int)igm.input_max);
                 memsave();
                 outprf(usrnum);
                 return 1;
             }
-            if (lun.room == 0x1f) {
+            if (lun.room == 31) {
                 if (sameas(margv[0], "R") || sameas(margv[0], "X")) {
-                    usrptr->substt = 0x14;
+                    usrptr->substt = 20;
                     lun.room = 1;
                     memsave();
                     cnfload();
@@ -3000,7 +3000,7 @@ int playgame(void)
                     return 1;
                 }
                 if (sameas(margv[0], "SAVE")) {
-                    usrptr->substt = 0x14;
+                    usrptr->substt = 20;
                     lun.room = 1;
                     memsave();
                     cnfsave();
@@ -3015,18 +3015,18 @@ int playgame(void)
                     return 1;
                 }
                 igm.mode = user_online;
-                usrptr->substt = 0x49;
+                usrptr->substt = 73;
                 showeditcnf(user_online);
                 setinputlen((int)igm.input_max);
                 memsave();
                 outprf(usrnum);
                 return 1;
             }
-            if (lun.room == 0x20) {
+            if (lun.room == 32) {
                 int note_choice;
                 note_choice = 0;
                 if (sameas(margv[0], "R") || sameas(margv[0], "X") || sameas(margv[0], "Q")) {
-                    usrptr->substt = 0x14;
+                    usrptr->substt = 20;
                     lun.room = 3;
                     memsave();
                     displayroom(lun.room);
@@ -3040,15 +3040,15 @@ int playgame(void)
                     note_choice = 2;
                 }
                 if (note_choice && !hasstat(0x10) && hasitem(0xe)) {
-                    removeitem(0xe);
-                    givestat(0x10);
+                    removeitem(14);
+                    givestat(16);
                     memsave();
                     savegame(0);
                     printcolor("\n`9Using the `!POSTAGE STAMP `9you are able to write another romantic note.\n\n");
                 }
                 if (note_choice && !hasstat(0x10)) {
                     strcpy(text1, colorcode(oth.name, 0));
-                    prfmsg(0x46, text1);
+                    prfmsg(70, text1);
                     showmainprompt();
                     return 1;
                 }
@@ -3060,32 +3060,32 @@ int playgame(void)
                     }
                     lun.scan_mode = note_choice;
                     memsave();
-                    usrptr->substt = 0x4b;
-                    printcolor(prompt(0x4b));
+                    usrptr->substt = 75;
+                    printcolor(prompt(75));
                     outprf(usrnum);
                     return 1;
                 }
             }
         }
     }
-    if (usrptr->substt == 0x15) {
+    if (usrptr->substt == 21) {
         if (!lun.hits) {
-            if (hasstat(0xa)) {
-                removestat(0xa);
+            if (hasstat(10)) {
+                removestat(10);
                 lun.hits = getmaxhits(lun.level);
                 memsave();
             } else {
-                if (!hasstat(0xc)) {
+                if (!hasstat(12)) {
                     setmbk(room_msgs);
-                    prfmsg(0x1e);
+                    prfmsg(30);
                     pressenter();
                     outprf(usrnum);
-                    usrptr->substt = 0x3b;
+                    usrptr->substt = 59;
                     return 1;
                 }
             }
         }
-        usrptr->substt = 0x14;
+        usrptr->substt = 20;
         displayroom(lun.room);
         outprf(usrnum);
         return 1;
@@ -3108,10 +3108,10 @@ int playgame(void)
         showmainprompt();
         return 1;
     }
-    prfmsg(0x25);
+    prfmsg(37);
     setcolor(9, 0);
     showroomprompt(lun.room);
-    usrptr->substt = 0x14;
+    usrptr->substt = 20;
     outprf(usrnum);
     return 1;
 }
@@ -3473,12 +3473,12 @@ void lunatix_status(void)
             removestat(9);
             removeonline(lun.id, 1);
         }
-        usrptr->substt = 0x4e;
+        usrptr->substt = 78;
         return;
     }
     if (status == 5) {
         memload();
-        if (usrptr->substt == 0x14) {
+        if (usrptr->substt == 20) {
             btuoes(usrnum, 0);
             clrmlt();
             return;
@@ -3486,10 +3486,10 @@ void lunatix_status(void)
         clrmlt();
         return;
     }
-    if (status == 0xf0) {
+    if (status == 240) {
         setmbk(main_msgs);
         memload();
-        if (usrptr->substt == 0x18) {
+        if (usrptr->substt == 24) {
             if (lun.scan_start) {
                 lun.scan_start = 0;
                 flag = 1;
@@ -3520,16 +3520,16 @@ void lunatix_status(void)
             lun.counter++;
             memsave();
             if (lun.counter > 19L) {
-                usrptr->substt = 0x35;
+                usrptr->substt = 53;
                 printcolor("`@Reading the news... `$<Enter>`7=`!Continue`7, `$<Q>`7=`!Quit `8:`7:");
                 outprf(usrnum);
                 return;
             }
-            usrptr->substt = 0x18;
-            btuinj(usrnum, 0xf0);
+            usrptr->substt = 24;
+            btuinj(usrnum, 240);
             return;
         }
-        if (usrptr->substt == 0x1a) {
+        if (usrptr->substt == 26) {
             fseek(save_file, lun.scan_pos, 0);
             read_size = fread(oth.userid, 1, player_size, save_file);
             lun.scan_result = 0;
@@ -3540,7 +3540,7 @@ void lunatix_status(void)
                     printcolor("`!Er... are you trying to `%invent `!new players?\n");
                     usrptr->substt = (int)lun.amount;
                     outprf(usrnum);
-                    btuinj(usrnum, 0xf0);
+                    btuinj(usrnum, 240);
                     return;
                 }
                 if (lun.scan_mode == 4) {
@@ -3562,7 +3562,7 @@ void lunatix_status(void)
                 }
                 memsave();
                 usrptr->substt = lun.return_step;
-                btuinj(usrnum, 0xf0);
+                btuinj(usrnum, 240);
                 return;
             }
             memload();
@@ -3571,8 +3571,8 @@ void lunatix_status(void)
                 memsave();
                 if (lun.counter >= max_players) {
                     strcpy(text2, l2as(max_players));
-                    usrptr->substt = 0x45;
-                    prfmsg(0x37, text2);
+                    usrptr->substt = 69;
+                    prfmsg(55, text2);
                     pressenter();
                     outprf(usrnum);
                     return;
@@ -3594,10 +3594,10 @@ void lunatix_status(void)
                 if (oth.sex == 'M') buf[9] = '9';
                 buf[10] = oth.sex;
                 if (oth.stats[9] == '*') {
-                    buf[4] = 0xfe;
-                    buf[5] = 0xf9;
-                    buf[15] = 0xf9;
-                    buf[16] = 0xfe;
+                    buf[4] = 254;
+                    buf[5] = 249;
+                    buf[15] = 249;
+                    buf[16] = 254;
                 }
                 printcolor(buf);
                 i = strlen(oth.name) - strlen(removecolor(oth.name)) + 21;
@@ -3639,7 +3639,7 @@ void lunatix_status(void)
                 if (oth.sex == 'f' || oth.sex == 'F') c = '#';
                 sprintf(buf, "`3Do you mean: `^%s`(`h `8(`%c%c`8)`3?  `!(`^Y`@es`!/`^N`@o`!/`7Q`4uit`!)`3? ", oth.name, c, oth.sex);
                 printcolor(buf);
-                usrptr->substt = 0x31;
+                usrptr->substt = 49;
                 outprf(usrnum);
                 return;
             }
@@ -3658,22 +3658,22 @@ void lunatix_status(void)
             }
             if (lun.scan_result) {
                 usrptr->substt = lun.return_step;
-                btuinj(usrnum, 0xf0);
+                btuinj(usrnum, 240);
                 return;
             }
             if (lun.scan_mode == 4 && lun.counter > 19L) {
-                usrptr->substt = 0x36;
+                usrptr->substt = 54;
                 printcolor("`@Player Listing... `$<Enter>`7=`!Continue`7, `$<Q>`7=`!Quit `8:`7:");
                 outprf(usrnum);
                 return;
             }
-            usrptr->substt = 0x1a;
+            usrptr->substt = 26;
             btuoes(usrnum, 0);
             clrmlt();
-            btuinj(usrnum, 0xf0);
+            btuinj(usrnum, 240);
             return;
         }
-        if (usrptr->substt == 0x1b) {
+        if (usrptr->substt == 27) {
             if (igm.resume_time > 0L) {
                 if (time(clock_ptr) >= igm.resume_time) {
                     igm.resume_time = 0L;
@@ -3685,7 +3685,7 @@ void lunatix_status(void)
                 prf(buf);
                 prf("Please notify your sysop of this message.\n");
                 prf("After writing down this message, press <Enter>\n");
-                lun.return_step = 0x15;
+                lun.return_step = 21;
                 return;
             }
             cycle_lines = 0;
@@ -3706,7 +3706,7 @@ void lunatix_status(void)
                 saveonlinestat(4);
                 outprf(usrnum);
                 cycle_lines = 0;
-                btuinj(usrnum, 0xf0);
+                btuinj(usrnum, 240);
                 return;
             }
             fseek(work_file, igm.file_pos, 0);
@@ -3719,7 +3719,7 @@ void lunatix_status(void)
             memsave();
             if (my_damage != 0) {
                 if (my_damage == 1) {
-                    usrptr->substt = 0x43;
+                    usrptr->substt = 67;
                     if (cycle_lines < cycle_threshold) fclose(work_file);
                     outprf(usrnum);
                     clrmlt();
@@ -3727,7 +3727,7 @@ void lunatix_status(void)
                     return;
                 }
                 if (my_damage == 3) {
-                    usrptr->substt = 0x44;
+                    usrptr->substt = 68;
                     if (cycle_lines < cycle_threshold) fclose(work_file);
                     outprf(usrnum);
                     clrmlt();
@@ -3743,14 +3743,14 @@ void lunatix_status(void)
                     saveonlinestat(1);
                     strcpy(text3, "\0"); /* (sic) Explicit terminator preserves Borland string pooling. */
                     saveonlinestat(4);
-                    btuinj(usrnum, 0xf0);
+                    btuinj(usrnum, 240);
                     if (cycle_lines < cycle_threshold) fclose(work_file);
                     cycle_lines = 0;
                     return;
                 }
                 if (my_damage == 5) {
-                    usrptr->substt = 0x14;
-                    lun.room = 0x1c;
+                    usrptr->substt = 20;
+                    lun.room = 28;
                     memsave();
                     saveonlinestat(1);
                     if (cycle_lines < cycle_threshold) fclose(work_file);
@@ -3784,7 +3784,7 @@ void lunatix_status(void)
                     clrmlt();
                     memsave();
                     cycle_lines = 0;
-                    btuinj(usrnum, 0xf0);
+                    btuinj(usrnum, 240);
                     return;
                 }
             }
@@ -3800,17 +3800,17 @@ void lunatix_status(void)
             }
             cycle_lines = 0;
             if (work_file != 0) fclose(work_file);
-            usrptr->substt = 0x1b;
+            usrptr->substt = 27;
             outprf(usrnum);
-            btuinj(usrnum, 0xf0);
+            btuinj(usrnum, 240);
             return;
 #ifdef GCWINNT
         } while (1);
 #endif
         }
-        if (usrptr->substt == 0x19) {
+        if (usrptr->substt == 25) {
             fseek(mail_file, lun.scan_pos, 0);
-            read_size = fread(mail.first, 1, 0x76, mail_file);
+            read_size = fread(mail.first, 1, 118, mail_file);
             if (((feof(mail_file)) && lun.scan_mode != 0) || read_size < 0x76) {
                 if (lun.scan_start) {
                     if (lun.amount > 0L) prf("\n");
@@ -3828,7 +3828,7 @@ void lunatix_status(void)
                 if ((mail.value == 5 || mail.value == 6) && n) {
                     lun.scan_pos = ftell(mail_file);
                     memsave();
-                    usrptr->substt = 0x4c;
+                    usrptr->substt = 76;
                     outprf(usrnum);
                     return;
                 }
@@ -3840,26 +3840,26 @@ void lunatix_status(void)
             }
             memsave();
             if (lun.counter > 19L) {
-                usrptr->substt = 0x41;
+                usrptr->substt = 65;
                 printcolor("`@Reading your mail... `$<Enter>`7=`!Continue`7:");
                 outprf(usrnum);
                 return;
             }
             outprf(usrnum);
-            usrptr->substt = 0x19;
-            btuinj(usrnum, 0xf0);
+            usrptr->substt = 25;
+            btuinj(usrnum, 240);
             return;
         }
-        if (usrptr->substt == 0x20) {
+        if (usrptr->substt == 32) {
             memload();
             if (lun.scan_result == 0) PlayerInit(usaptr);
             else memmove( lun.userid,oth.userid, player_size);
-            if (lun.idle_days >= 0xfa) {
+            if (lun.idle_days >= 250) {
                 printcolor("`9I'm sorry. Your player committed `3SUICIDE `9Today.\n");
                 printcolor("`9You must wait until tomorrow to start a new character.\n");
                 printcolor("\n`4Please press <ENTER> To return to the realm of the dead: ");
                 outprf(usrnum);
-                usrptr->substt = 0x4e;
+                usrptr->substt = 78;
                 return;
             }
             pressenter();
@@ -3870,7 +3870,7 @@ void lunatix_status(void)
             outprf(usrnum);
             return;
         }
-        if (usrptr->substt == 0x1c) {
+        if (usrptr->substt == 28) {
             if (lun.scan_result) {
                 if (sameas(lun.name, oth.name)) {
                     printcolor("`@Don't break into your ```5own ```@room, silly!\n");
@@ -3880,7 +3880,7 @@ void lunatix_status(void)
                 user_online = instat(oth.userid, lunatix_state);
                 if (user_online) {
                     strcpy(buf, colorcode(oth.name, 0));
-                    prfmsg(0x31, buf, buf, buf);
+                    prfmsg(49, buf, buf, buf);
                     showmainprompt();
                     return;
                 }
@@ -3893,19 +3893,19 @@ void lunatix_status(void)
                     if (lun.gold < cost) {
                         sprintf(buf, "\n`6%s `6is guarding `6%s's `6room!\n", oth.guard_name, oth.name);
                         printcolor(buf);
-                        strncpy(buf, randomline("lun5data\\lunguard.txt"), 0x4f);
+                        strncpy(buf, randomline("lun5data\\lunguard.txt"), 79);
                         strcpy(text3, setstring(buf, oth.guard_name, oth.guard_name));
                         sprintf(text2, "%s\n", text3);
                         printcolor(text2);
                         if (hasitem(5)) {
                             strcpy(buf, colorcode(oth.guard_name, 0));
                             strcpy(text2, colorcode(oth.name, 0));
-                            prfmsg(0x32, buf, text2);
+                            prfmsg(50, buf, text2);
                             prf("\n");
                             pressenter();
                             removeitem(5);
-                            lun.room = 0xd;
-                            usrptr->substt = 0x15;
+                            lun.room = 13;
+                            usrptr->substt = 21;
                             memsave();
                             outprf(usrnum);
                             return;
@@ -3913,16 +3913,16 @@ void lunatix_status(void)
                         showmainprompt();
                         return;
                     }
-                    prfmsg(0x19, patient_name, guard_label, patient_name, guard_label, num);
-                    usrptr->substt = 0x34;
-                    strcpy(buf, prompt(0x34));
+                    prfmsg(25, patient_name, guard_label, patient_name, guard_label, num);
+                    usrptr->substt = 52;
+                    strcpy(buf, prompt(52));
                     printcolor(buf);
                     outprf(usrnum);
                     memsave();
                     return;
                 }
-                usrptr->substt = 0x14;
-                lun.room = 0xd;
+                usrptr->substt = 20;
+                lun.room = 13;
                 memsave();
                 displayroom(lun.room);
                 outprf(usrnum);
@@ -3931,7 +3931,7 @@ void lunatix_status(void)
             showmainprompt();
             return;
         }
-        if (usrptr->substt == 0x21) {
+        if (usrptr->substt == 33) {
             if (lun.scan_result) {
                 if (sameas(lun.name, oth.name)) {
                     printcolor("\n`!I'm sorry, you cannot edit yourself.\n");
@@ -3939,8 +3939,8 @@ void lunatix_status(void)
                     showmainprompt();
                     return;
                 }
-                usrptr->substt = 0x14;
-                lun.room = 0x1e;
+                usrptr->substt = 20;
+                lun.room = 30;
                 memsave();
                 displayroom(lun.room);
                 outprf(usrnum);
@@ -3949,7 +3949,7 @@ void lunatix_status(void)
             showmainprompt();
             return;
         }
-        if (usrptr->substt == 0x23) {
+        if (usrptr->substt == 35) {
             if (lun.scan_result) {
                 if (sameas(lun.name, oth.name)) {
                     printcolor("\n`!As luck would have it, you don't need any of your own Crazy Bucks.\n\n");
@@ -3962,16 +3962,16 @@ void lunatix_status(void)
                 printcolor(buf);
                 sprintf(buf, "   `5You have `#%s `5Crazy Bucks onhand.\n", l2as(lun.gold));
                 printcolor(buf);
-                printcolor(prompt(0x53));
+                printcolor(prompt(83));
                 outprf(usrnum);
-                usrptr->substt = 0x53;
+                usrptr->substt = 83;
                 memsave();
                 return;
             }
             showmainprompt();
             return;
         }
-        if (usrptr->substt == 0x22) {
+        if (usrptr->substt == 34) {
             if (lun.scan_result) {
                 if (sameas(lun.name, oth.name)) {
                     printcolor("\n\"`!Heh, babeh\" `3You say to yourself. `!\"You're lookin' mighty fine.\"\n");
@@ -3985,8 +3985,8 @@ void lunatix_status(void)
                     showmainprompt();
                     return;
                 }
-                usrptr->substt = 0x14;
-                lun.room = 0x20;
+                usrptr->substt = 20;
+                lun.room = 32;
                 memsave();
                 displayroom(lun.room);
                 outprf(usrnum);
@@ -3995,7 +3995,7 @@ void lunatix_status(void)
             showmainprompt();
             return;
         }
-        if (usrptr->substt == 0x1d) {
+        if (usrptr->substt == 29) {
             if (lun.scan_result) {
                 if (sameas(lun.name, oth.name)) {
                     printcolor("\n`!First it's talking to yourself, then it's writing mail to yourself...\n");
@@ -4003,9 +4003,9 @@ void lunatix_status(void)
                     showmainprompt();
                     return;
                 }
-                usrptr->substt = 0x14;
+                usrptr->substt = 20;
                 lun.scan_mode = 0;
-                lun.room = 0x17;
+                lun.room = 23;
                 memsave();
                 displayroom(lun.room);
                 outprf(usrnum);
@@ -4014,7 +4014,7 @@ void lunatix_status(void)
             showmainprompt();
             return;
         }
-        if (usrptr->substt == 0x1e) {
+        if (usrptr->substt == 30) {
             if (lun.scan_result) {
                 int r;
                 long amt;
@@ -4122,7 +4122,7 @@ void lunatix_status(void)
                 lun.room = 3;
                 memsave();
                 savegame(1);
-                usrptr->substt = 0x15;
+                usrptr->substt = 21;
                 outprf(usrnum);
                 return;
             }
@@ -4583,25 +4583,25 @@ int special(void)
 #endif
     long amount;
     memload();
-    if (usrptr->substt == 0x40) {
+    if (usrptr->substt == 64) {
         begngame();
         return 1;
     }
-    if (usrptr->substt == 0x4f) {
+    if (usrptr->substt == 79) {
         usrptr->substt = 20;
         displayroom(lun.room);
         outprf(usrnum);
         return 1;
     }
-    if (usrptr->substt == 0x50) {
+    if (usrptr->substt == 80) {
         prf("\033[2J");
         listonline();
         prf("\n");
         pressenter();
         outprf(usrnum);
-        usrptr->substt = 0x4f;
+        usrptr->substt = 79;
     }
-    if (usrptr->substt == 0x28) {
+    if (usrptr->substt == 40) {
         rstrin();
         amount = atol(input);
         if (amount == 1L) amount = lun.gold;
@@ -4616,14 +4616,14 @@ int special(void)
             outprf(usrnum);
             return 1;
         }
-        prfmsg(0x29, l2as(amount));
+        prfmsg(41, l2as(amount));
         lun.amount = amount;
         memsave();
         outprf(usrnum);
-        usrptr->substt = 0x29;
+        usrptr->substt = 41;
         return 1;
     }
-    if (usrptr->substt == 0x29) {
+    if (usrptr->substt == 41) {
         unsigned char c;
         c = getyesno();
         if (c != 'Y') {
@@ -4632,10 +4632,10 @@ int special(void)
         lun.bank += lun.amount;
         lun.gold -= lun.amount;
         memsave();
-        prfmsg(0x2b, l2as(lun.amount));
+        prfmsg(43, l2as(lun.amount));
         goto special_reset; /* (sic) BCC shares this prompt/return tail; inlining changes emitted branches. */
     }
-    if (usrptr->substt == 0x2a) {
+    if (usrptr->substt == 42) {
         rstrin();
         amount = atol(input);
         if (amount == 1L) amount = lun.bank;
@@ -4644,14 +4644,14 @@ int special(void)
         if (amount == 0L) {
             goto special_reset; /* (sic) BCC shares this prompt/return tail; inlining changes emitted branches. */
         }
-        prfmsg(0x2a, l2as(amount));
+        prfmsg(42, l2as(amount));
         lun.amount = amount;
         memsave();
         outprf(usrnum);
-        usrptr->substt = 0x2b;
+        usrptr->substt = 43;
         return 1;
     }
-    if (usrptr->substt == 0x2b) {
+    if (usrptr->substt == 43) {
         unsigned char c;
         c = getyesno();
         if (c != 'Y') {
@@ -4660,10 +4660,10 @@ int special(void)
         lun.bank -= lun.amount;
         lun.gold += lun.amount;
         memsave();
-        prfmsg(0x2c, l2as(lun.amount));
+        prfmsg(44, l2as(lun.amount));
         goto special_reset; /* (sic) BCC shares this prompt/return tail; inlining changes emitted branches. */
     }
-    if (usrptr->substt == 0x2c) {
+    if (usrptr->substt == 44) {
         rstrin();
         amount = atol(input);
         if (amount <= 0L) amount = 0L;
@@ -4672,7 +4672,7 @@ int special(void)
             goto special_reset; /* (sic) BCC shares this prompt/return tail; inlining changes emitted branches. */
         }
         if (amount == 0L) {
-            prfmsg(0x1d);
+            prfmsg(29);
             goto special_reset; /* (sic) BCC shares this prompt/return tail; inlining changes emitted branches. */
         }
         sprintf(text1, "`@Your door guard's name: `6(<Enter> = `7%s`6)`$: ", lun.guard_name);
@@ -4681,10 +4681,10 @@ int special(void)
         memsave();
         setinputlen(14);
         outprf(usrnum);
-        usrptr->substt = 0x2d;
+        usrptr->substt = 45;
         return 1;
     }
-    if (usrptr->substt == 0x2d) {
+    if (usrptr->substt == 45) {
         setcolor(3, 0);
         rstrin();
         if (strlen(input) != 0) strncpy(lun.search, input, 15);
@@ -4693,11 +4693,11 @@ int special(void)
         setinputlen(1);
         printcolor(text1);
         outprf(usrnum);
-        usrptr->substt = 0x2e;
+        usrptr->substt = 46;
         memsave();
         return 1;
     }
-    if (usrptr->substt == 0x2e) {
+    if (usrptr->substt == 46) {
         unsigned char c;
         c = getyesno();
         setinputlen(128);
@@ -4711,18 +4711,18 @@ int special(void)
             strcpy(lun.guard_name, lun.search);
             sprintf(text1, "`@%s `@counts the money, smiles, and steps outside your door.\n", lun.guard_name);
             printcolor(text1);
-            givestat(0x16);
+            givestat(22);
             memsave();
             goto special_reset; /* (sic) BCC shares this prompt/return tail; inlining changes emitted branches. */
         }
     }
-    if (usrptr->substt == 0x4b) {
+    if (usrptr->substt == 75) {
         rstrin();
         if (strlen(input) < 3) {
             printcolor("`2You change your mind and write nothing...\n");
             goto special_reset; /* (sic) BCC shares this prompt/return tail; inlining changes emitted branches. */
         }
-        strncpy(text3, input, 0x4e);
+        strncpy(text3, input, 78);
         if (lun.scan_mode == 1) {
             unsigned char c;
             i = 0;
@@ -4758,12 +4758,12 @@ int special(void)
         removestat(16);
         pressenter();
         lun.room = 3;
-        usrptr->substt = 0x15;
+        usrptr->substt = 21;
         memsave();
         outprf(usrnum);
         return 1;
     }
-    if (usrptr->substt == 0x2f) {
+    if (usrptr->substt == 47) {
         rstrin();
         if (strlen(input) < 3) {
             printcolor("`2Not feeling very `0talkative today, eh? Maybe the `0medicine is starting to `0work!\n");
@@ -4776,10 +4776,10 @@ int special(void)
             goto special_reset; /* (sic) BCC shares this prompt/return tail; inlining changes emitted branches. */
         }
     }
-    if (usrptr->substt == 0x4c) {
+    if (usrptr->substt == 76) {
         long xp;
         if (margc == 0) {
-            strcpy(text1, prompt(0x4c));
+            strcpy(text1, prompt(76));
             printcolor(text1);
             outprf(usrnum);
             return 1;
@@ -4801,8 +4801,8 @@ int special(void)
                     printcolor(text1);
                     outprf(usrnum);
                     memsave();
-                    usrptr->substt = 0x19;
-                    btuinj(usrnum, 0xf0);
+                    usrptr->substt = 25;
+                    btuinj(usrnum, 240);
                     return 1;
                 }
                 if (sameas(margv[0], "2")) {
@@ -4816,12 +4816,12 @@ int special(void)
                     sprintf(text1, "`6You have `$dissed `6the note. The sender will `$loose `6some experience. :)\n\n");
                     printcolor(text1);
                     outprf(usrnum);
-                    usrptr->substt = 0x19;
-                    btuinj(usrnum, 0xf0);
+                    usrptr->substt = 25;
+                    btuinj(usrnum, 240);
                     return 1;
                 }
                 printcolor("`9Uhm... no. You must answer with a `!1 `9or a `!2`9 please.\n");
-                strcpy(text1, prompt(0x4c));
+                strcpy(text1, prompt(76));
                 printcolor(text1);
                 outprf(usrnum);
                 return 1;
@@ -4840,7 +4840,7 @@ int special(void)
                     writemail(lun.id, lun.entry, text1, 9);
                     writemail(lun.id, lun.entry, "   ", 4);
                     strcpy(text1, colorcode(oth.search, 0));
-                    prfmsg(0x47, text1, text1);
+                    prfmsg(71, text1, text1);
                     lun.counter += 7L;
                     sprintf(text1, "`6You have gained `$%s`6 experience points!\n\n", l2as(xp));
                     printcolor(text1);
@@ -4849,8 +4849,8 @@ int special(void)
                     fprintf(today_file, "\n%s\n", "`8                -=\360=-`4=\360=-=\360=-=\360=-=\360=-=\360=-=\360=-=\360=-=\360=-=\360=`8-=\360=-");
                     outprf(usrnum);
                     memsave();
-                    usrptr->substt = 0x19;
-                    btuinj(usrnum, 0xf0);
+                    usrptr->substt = 25;
+                    btuinj(usrnum, 240);
                     return 1;
                 }
                 if (sameas(margv[0], "2")) {
@@ -4868,26 +4868,26 @@ int special(void)
                     fprintf(today_file, text1);
                     fprintf(today_file, "\n%s\n", "`8                -=\360=-`4=\360=-=\360=-=\360=-=\360=-=\360=-=\360=-=\360=-=\360=-=\360=`8-=\360=-");
                     outprf(usrnum);
-                    usrptr->substt = 0x19;
-                    btuinj(usrnum, 0xf0);
+                    usrptr->substt = 25;
+                    btuinj(usrnum, 240);
                     return 1;
                 }
 #ifdef GCWINNT
                 printcolor("`9Uhm... no. You must answer with a `!1 `9or a `!2`9 please.\n");
-                strcpy(text1, prompt(0x4c));
+                strcpy(text1, prompt(76));
                 printcolor(text1);
                 outprf(usrnum);
                 return 1;
 #endif
             } else {
-                usrptr->substt = 0x19;
-                btuinj(usrnum, 0xf0);
+                usrptr->substt = 25;
+                btuinj(usrnum, 240);
                 return 1;
             }
 #ifdef GCWINNT
         } else {
             printcolor("`9Uhm... no. You must answer with a `!1 `9or a `!2`9 please.\n");
-            strcpy(text1, prompt(0x4c));
+            strcpy(text1, prompt(76));
             printcolor(text1);
             outprf(usrnum);
             return 1;
@@ -4895,25 +4895,25 @@ int special(void)
         }
 #ifndef GCWINNT
         printcolor("`9Uhm... no. You must answer with a `!1 `9or a `!2`9 please.\n");
-        strcpy(text1, prompt(0x4c));
+        strcpy(text1, prompt(76));
         printcolor(text1);
         outprf(usrnum);
         return 1;
 #endif
     }
-    if (usrptr->substt == 0x39) {
+    if (usrptr->substt == 57) {
         rstrin();
         saystuff(input, 0, -1);
-        if (lun.return_step == 0x12) {
+        if (lun.return_step == 18) {
             setcolor(9, 0);
             prf(prompt(7));
-            usrptr->substt = 0x12;
+            usrptr->substt = 18;
             outprf(usrnum);
             return 1;
         }
         goto special_reset; /* (sic) BCC shares this prompt/return tail; inlining changes emitted branches. */
     }
-    if (usrptr->substt == 0x38) {
+    if (usrptr->substt == 56) {
 #ifdef GCWINNT
         int raw_length;
         int visible_length;
@@ -4977,37 +4977,37 @@ int special(void)
         printcolor("`5Your comment has been duly noted. Thank you. Please Drive Thru.\n\n");
         goto special_reset; /* (sic) BCC shares this prompt/return tail; inlining changes emitted branches. */
     }
-    if (usrptr->substt == 0x3f) {
+    if (usrptr->substt == 63) {
         rstrin();
-        usrptr->substt = 0x1d;
+        usrptr->substt = 29;
         findplayer(input);
         return 1;
     }
-    if (usrptr->substt == 0x42) {
+    if (usrptr->substt == 66) {
         rstrin();
-        usrptr->substt = 0x1e;
+        usrptr->substt = 30;
         findplayer(input);
         return 1;
     }
-    if (usrptr->substt == 0x30) {
+    if (usrptr->substt == 48) {
         rstrin();
-        usrptr->substt = 0x1c;
+        usrptr->substt = 28;
         findplayer(input);
         return 1;
     }
-    if (usrptr->substt == 0x4a) {
+    if (usrptr->substt == 74) {
         rstrin();
-        usrptr->substt = 0x22;
+        usrptr->substt = 34;
         findplayer(input);
         return 1;
     }
-    if (usrptr->substt == 0x52) {
+    if (usrptr->substt == 82) {
         rstrin();
-        usrptr->substt = 0x23;
+        usrptr->substt = 35;
         findplayer(input);
         return 1;
     }
-    if (usrptr->substt == 0x31) {
+    if (usrptr->substt == 49) {
         unsigned char c;
         if (margc == 1 && (sameas(margv[0], "Q") || sameas(margv[0], "QUIT"))) {
             printcolor("`4You have ``STOPPED ``the player name search...?\n");
@@ -5015,7 +5015,7 @@ int special(void)
             usrptr->substt = (int)lun.amount;
             memsave();
             outprf(usrnum);
-            btuinj(usrnum, 0xf0);
+            btuinj(usrnum, 240);
             return 1;
         }
         c = getyesno();
@@ -5029,20 +5029,20 @@ int special(void)
                 if (lun.scan_pos < 0L) lun.scan_pos = 0L;
                 memsave();
             }
-            usrptr->substt = 0x1a;
-            btuinj(usrnum, 0xf0);
+            usrptr->substt = 26;
+            btuinj(usrnum, 240);
             return 1;
         }
         lun.scan_result = 1;
         memsave();
         usrptr->substt = (int)lun.amount;
-        btuinj(usrnum, 0xf0);
+        btuinj(usrnum, 240);
         return 1;
     }
-    if (usrptr->substt == 0x32) {
+    if (usrptr->substt == 50) {
         unsigned char c;
         if (margc == 0) {
-            strcpy(text1, prompt(0x32));
+            strcpy(text1, prompt(50));
             printcolor(text1);
             outprf(usrnum);
             return 1;
@@ -5063,10 +5063,10 @@ int special(void)
         memsave();
         goto special_reset; /* (sic) BCC shares this prompt/return tail; inlining changes emitted branches. */
     }
-    if (usrptr->substt == 0x33) {
+    if (usrptr->substt == 51) {
         unsigned char c;
         if (margc == 0) {
-            strcpy(text1, prompt(0x33));
+            strcpy(text1, prompt(51));
             printcolor(text1);
             outprf(usrnum);
             return 1;
@@ -5087,14 +5087,14 @@ int special(void)
         memsave();
         goto special_reset; /* (sic) BCC shares this prompt/return tail; inlining changes emitted branches. */
     }
-    if (usrptr->substt == 0x34) {
+    if (usrptr->substt == 52) {
         unsigned char c;
         c = getyesno();
         if (c != 'Y' && c != 'N') {
             goto special_reset; /* (sic) BCC shares this prompt/return tail; inlining changes emitted branches. */
         }
         if (c == 'N') {
-            prfmsg(0x1a);
+            prfmsg(26);
             lun.room = 3;
             memsave();
             goto special_reset; /* (sic) BCC shares this prompt/return tail; inlining changes emitted branches. */
@@ -5111,7 +5111,7 @@ int special(void)
         memsave();
         return 1;
     }
-    if (usrptr->substt == 0x35) {
+    if (usrptr->substt == 53) {
         memload();
         clrmlt();
         printcolor("`3`h\033[A                                                                \n\033[A");
@@ -5125,11 +5125,11 @@ int special(void)
         outprf(usrnum);
         lun.counter = 0L;
         memsave();
-        usrptr->substt = 0x18;
-        btuinj(usrnum, 0xf0);
+        usrptr->substt = 24;
+        btuinj(usrnum, 240);
         return 1;
     }
-    if (usrptr->substt == 0x36) {
+    if (usrptr->substt == 54) {
         memload();
         clrmlt();
         printcolor("`3`h\033[A                                                                \n\033[A");
@@ -5149,25 +5149,25 @@ int special(void)
         outprf(usrnum);
         lun.counter = 0L;
         memsave();
-        usrptr->substt = 0x1a;
-        btuinj(usrnum, 0xf0);
+        usrptr->substt = 26;
+        btuinj(usrnum, 240);
         return 1;
     }
-    if (usrptr->substt == 0x51) {
+    if (usrptr->substt == 81) {
         text_before();
         return 1;
     }
-    if (usrptr->substt == 0x43) {
+    if (usrptr->substt == 67) {
         memload();
         clrmlt();
         printcolor("`3`h\033[A                                                                         \n\033[A");
         outprf(usrnum);
         memsave();
-        usrptr->substt = 0x1b;
-        btuinj(usrnum, 0xf0);
+        usrptr->substt = 27;
+        btuinj(usrnum, 240);
         return 1;
     }
-    if (usrptr->substt == 0x44) {
+    if (usrptr->substt == 68) {
         memload();
         clrmlt();
         printcolor("`3`h\033[A                                                                         \n\033[A");
@@ -5182,26 +5182,26 @@ int special(void)
             saveonlinestat(4);
             outprf(usrnum);
             clrmlt();
-            btuinj(usrnum, 0xf0);
+            btuinj(usrnum, 240);
             return 1;
         }
         outprf(usrnum);
-        usrptr->substt = 0x1b;
-        btuinj(usrnum, 0xf0);
+        usrptr->substt = 27;
+        btuinj(usrnum, 240);
         return 1;
     }
-    if (usrptr->substt == 0x41) {
+    if (usrptr->substt == 65) {
         memload();
         clrmlt();
         printcolor("`3`h\033[A                                                                \n\033[A");
         outprf(usrnum);
         lun.counter = 0L;
         memsave();
-        usrptr->substt = 0x19;
-        btuinj(usrnum, 0xf0);
+        usrptr->substt = 25;
+        btuinj(usrnum, 240);
         return 1;
     }
-    if (usrptr->substt == 0x37) {
+    if (usrptr->substt == 55) {
         unsigned char c;
         c = getyesno();
         if (c != 'Y' && c != 'N') {
@@ -5219,23 +5219,23 @@ int special(void)
         outprf(usrnum);
         return 1;
     }
-    if (usrptr->substt == 0x45) return 0;
-    if (usrptr->substt == 0x3a) {
+    if (usrptr->substt == 69) return 0;
+    if (usrptr->substt == 58) {
 #ifdef GCWINNT
-        prfmsg(0x2e, version, 0x25, 0x25);
+        prfmsg(46, version, 37, 37);
 #else
-        prfmsg(0x2e, game_version, 0x25, 0x25);
+        prfmsg(46, game_version, 37, 37);
 #endif
         outprf(usrnum);
-        usrptr->substt = 0x3b;
+        usrptr->substt = 59;
         return 1;
     }
-    if (usrptr->substt == 0x3b) {
+    if (usrptr->substt == 59) {
         exitgame();
         return 0;
     }
-    if (usrptr->substt == 0x4e) return 0;
-    if (usrptr->substt == 0x3c) {
+    if (usrptr->substt == 78) return 0;
+    if (usrptr->substt == 60) {
         unsigned char c;
         memload();
         c = getyesno();
@@ -5255,11 +5255,11 @@ int special(void)
         printcolor("\n`@The nurse readies a note pad to make note of your new name.\n");
         printcolor("`#What name do you wish to use now? `$: ");
         setinputlen(20);
-        usrptr->substt = 0x3d;
+        usrptr->substt = 61;
         outprf(usrnum);
         return 1;
     }
-    if (usrptr->substt == 0x3d) {
+    if (usrptr->substt == 61) {
         char new_name[21] = " ";
         char unused_buf[512];
         char raw_name[21] = " ";
@@ -5288,13 +5288,13 @@ int special(void)
             strcpy(lun.entry, raw_name);
         }
         memsave();
-        usrptr->substt = 0x3e;
-        lun.counter = 0x3dL;
+        usrptr->substt = 62;
+        lun.counter = 61L;
         memsave();
         loadplayer(lun.entry, 5);
         return 1;
     }
-    if (usrptr->substt == 0x3e) {
+    if (usrptr->substt == 62) {
         unsigned char c;
         memload();
         c = getyesno();
@@ -5320,23 +5320,23 @@ int special(void)
         showmainprompt();
         return 1;
     }
-    if (usrptr->substt == 0x53) {
+    if (usrptr->substt == 83) {
         long val;
         if (margc == 0) {
             printcolor("`6You must type a value to transfer, or `20 `6to abort!\n");
-            printcolor(prompt(0x53));
+            printcolor(prompt(83));
             outprf(usrnum);
             memsave();
             return 1;
         }
         if (sameas(margv[0], "0") || sameas(margv[0], "X")) {
             strcpy(text1, colorcode(lun.guard_name, 0));
-            prfmsg(0x53, text1, text1);
+            prfmsg(83, text1, text1);
             prf("\n");
             pressenter();
             lun.room = 1;
             outprf(usrnum);
-            usrptr->substt = 0x15;
+            usrptr->substt = 21;
             memsave();
             return 1;
         }
@@ -5345,7 +5345,7 @@ int special(void)
                 printcolor("`2You tell ");
                 printcolor(lun.guard_name);
                 printcolor("`2 to wait a second while you READ THE PROMPT again.\n");
-                printcolor(prompt(0x53));
+                printcolor(prompt(83));
                 outprf(usrnum);
                 memsave();
                 return 1;
@@ -5355,43 +5355,43 @@ int special(void)
                 printcolor("`2You are only carrying `0");
                 printcolor(l2as(lun.gold));
                 printcolor("`2 Crazy Bucks at the moment. Try again.\n");
-                printcolor(prompt(0x53));
+                printcolor(prompt(83));
                 outprf(usrnum);
                 memsave();
                 return 1;
             }
                 lun.counter = val;
                 memsave();
-                printcolor(prompt(0x54));
+                printcolor(prompt(84));
                 outprf(usrnum);
-                usrptr->substt = 0x54;
+                usrptr->substt = 84;
                 return 1;
 
 
     }
-    if (usrptr->substt == 0x46) {
+    if (usrptr->substt == 70) {
         long val;
         if (margc == 0) {
             printcolor("`6You must type a value to borrow, or `20 `6to exit!\n");
-            printcolor(prompt(0x46));
+            printcolor(prompt(70));
             outprf(usrnum);
             memsave();
             return 1;
         }
         if (sameas(margv[0], "0") || sameas(margv[0], "X")) {
-            prfmsg(0x3b);
+            prfmsg(59);
             prf("\n");
             pressenter();
             lun.room = 4;
             outprf(usrnum);
-            usrptr->substt = 0x15;
+            usrptr->substt = 21;
             memsave();
             return 1;
         }
             val = atol(margv[0]);
             if (val < 1L || val > lun.amount) {
                 printcolor("`9Ghengis Khan growls at you... reminding you to PAY ATTENTION!\n");
-                printcolor(prompt(0x46));
+                printcolor(prompt(70));
                 outprf(usrnum);
                 memsave();
                 return 1;
@@ -5399,26 +5399,26 @@ int special(void)
             lun.counter = (long)(val * 1.5);
             lun.amount = val;
             memsave();
-            prfmsg(0x3c);
-            printcolor(prompt(0x47));
+            prfmsg(60);
+            printcolor(prompt(71));
             outprf(usrnum);
-            usrptr->substt = 0x47;
+            usrptr->substt = 71;
             return 1;
 
     }
-    if (usrptr->substt == 0x54) {
+    if (usrptr->substt == 84) {
         unsigned char c;
         memload();
         if (margc == 0) {
-            printcolor(prompt(0x54));
+            printcolor(prompt(84));
             outprf(usrnum);
             return 1;
         }
         c = getyesno();
         if (c != 'Y') {
             strcpy(text1, colorcode(lun.guard_name, 0));
-            prfmsg(0x53, text1, text1);
-            usrptr->substt = 0x15;
+            prfmsg(83, text1, text1);
+            usrptr->substt = 21;
             setinputlen(128);
             prf("\n");
             pressenter();
@@ -5429,7 +5429,7 @@ int special(void)
             if (user_online != 0) {
                 sprintf(text1, "\n`3%s`h`( `9is currently `3awake`9. Sorry, wait until later.\n\n", oth.name);
                 printcolor(text1);
-                usrptr->substt = 0x15;
+                usrptr->substt = 21;
                 setinputlen(128);
                 pressenter();
                 outprf(usrnum);
@@ -5446,8 +5446,8 @@ int special(void)
         strcpy(text1, colorcode(lun.guard_name, 0));
         strcpy(text2, l2as(lun.counter));
         strcpy(text3, colorcode(oth.name, 0));
-        prfmsg(0x54, text1, text2, text3);
-        removestat(0x16);
+        prfmsg(84, text1, text2, text3);
+        removestat(22);
         prf("\n");
         lun.room = 1;
         pressenter();
@@ -5456,21 +5456,21 @@ int special(void)
         savegame(1);
         outprf(usrnum);
         setinputlen(128);
-        usrptr->substt = 0x15;
+        usrptr->substt = 21;
         return 1;
     }
-    if (usrptr->substt == 0x47) {
+    if (usrptr->substt == 71) {
         unsigned char c;
         memload();
         if (margc == 0) {
-            printcolor(prompt(0x47));
+            printcolor(prompt(71));
             outprf(usrnum);
             return 1;
         }
         c = getyesno();
         if (c != 'Y') {
             printcolor("`!Not trying to pressure you... `3Ghengis snickers.\n");
-            usrptr->substt = 0x15;
+            usrptr->substt = 21;
             setinputlen(128);
             prf("\n");
             pressenter();
@@ -5483,7 +5483,7 @@ int special(void)
             lun.gold += lun.amount;
             strcpy(text1, l2as(lun.amount));
             strcpy(text2, l2as(lun.counter));
-            prfmsg(0x3d, text1, text2);
+            prfmsg(61, text1, text2);
             prf("\n");
             lun.room = 4;
             pressenter();
@@ -5491,7 +5491,7 @@ int special(void)
             savegame(0);
             outprf(usrnum);
             setinputlen(128);
-            usrptr->substt = 0x15;
+            usrptr->substt = 21;
             return 1;
         }
         printcolor("\n`%STOP THE PRESSES!!!!\n\n");
@@ -5506,14 +5506,14 @@ int special(void)
         pressenter();
         outprf(usrnum);
         setinputlen(128);
-        usrptr->substt = 0x15;
+        usrptr->substt = 21;
         return 1;
     }
-    if (usrptr->substt == 0x4d) {
+    if (usrptr->substt == 77) {
         unsigned char c;
         memload();
         if (margc == 0) {
-            printcolor(prompt(0x4d));
+            printcolor(prompt(77));
             outprf(usrnum);
             return 1;
         }
@@ -5525,7 +5525,7 @@ int special(void)
             usrptr->substt = 20;
             return 1;
         }
-        lun.idle_days = 0xfc;
+        lun.idle_days = 252;
         lun.hits = 0;
         fseek(today_file, 0L, 2);
         strcpy(text2, lun.name);
@@ -5534,30 +5534,30 @@ int special(void)
         fprintf(today_file, "%s\n", "`8                -=\360=-`4=\360=-=\360=-=\360=-=\360=-=\360=-=\360=-=\360=-=\360=-=\360=`8-=\360=-");
         memsave();
         savegame(0);
-        prfmsg(0x4a);
+        prfmsg(74);
         prf("\n");
         pressenter();
         outprf(usrnum);
-        usrptr->substt = 0x3b;
+        usrptr->substt = 59;
         return 1;
     }
-    if (usrptr->substt == 0x48) {
+    if (usrptr->substt == 72) {
         if (margc == 0) {
             printcolor("\n`@Current change operation ABORTED.... \n\n");
             pressenter();
             outprf(usrnum);
-            usrptr->substt = 0x15;
+            usrptr->substt = 21;
             return 1;
         }
         changeplayer();
         return 1;
     }
-    if (usrptr->substt == 0x49) {
+    if (usrptr->substt == 73) {
         if (margc == 0) {
             printcolor("\n`@Current change operation ABORTED.... \n\n");
             pressenter();
             outprf(usrnum);
-            usrptr->substt = 0x15;
+            usrptr->substt = 21;
             return 1;
         }
         changecnf();

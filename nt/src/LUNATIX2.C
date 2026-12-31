@@ -655,7 +655,7 @@ char * mcicode(char *text)
             if (*text == 'O' || *text == 'o') strcat(igm_text, igm.str[2]);
             if (*text == 'P' || *text == 'p') strcat(igm_text, igm.str[3]);
             if (*text == 'Q' || *text == 'q') {
-                sprintf(text1, "%d", ((unsigned char *)usaptr)[0xd4]);
+                sprintf(text1, "%d", ((unsigned char *)usaptr)[212]);
                 strcat(igm_text, text1);
             }
             if (*text == 'R' || *text == 'r') strcat(igm_text, l2as(bonus_trips));
@@ -1811,19 +1811,19 @@ int getigmval(char *text)
             return 2;
         }
         if (sameto("/MALE", igm_command)) {
-            if (lun.userid[0x8c] == 'M') return 0;
+            if (lun.userid[140] == 'M') return 0;
             strcpy(igm.label, "/ENDSEX");
             igm.mode = 1;
             return 2;
         }
         if (sameto("/FEMALE", igm_command)) {
-            if (lun.userid[0x8c] == 'F') return 0;
+            if (lun.userid[140] == 'F') return 0;
             strcpy(igm.label, "/ENDSEX");
             igm.mode = 1;
             return 2;
         }
         if (sameto("/ADULT", igm_command)) {
-            if (((unsigned char *)usaptr)[0xd4] >= adult_age) return 0;
+            if (((unsigned char *)usaptr)[212] >= adult_age) return 0;
             strcpy(igm.label, "/ENDADULT");
             igm.mode = 1;
             return 2;

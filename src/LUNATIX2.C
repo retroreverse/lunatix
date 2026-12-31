@@ -792,7 +792,7 @@ char * mcicode(char *text)
             if (*text == 'P' || *text == 'p') strcat(igm_text, igm.str[3]);
             if (*text == 'Q' || *text == 'q') {
 #ifdef GCWINNT
-                sprintf(text1, "%d", ((unsigned char *)usaptr)[0xd4]);
+                sprintf(text1, "%d", ((unsigned char *)usaptr)[212]);
 #else
                 sprintf(text1, "%d", (unsigned char)usaptr->age);
 #endif
@@ -2129,20 +2129,20 @@ int getigmval(char *text)
             return 2;
         }
         if (sameto("/MALE", igm_command)) {
-            if (lun.userid[0x8c] == 'M') return 0;
+            if (lun.userid[140] == 'M') return 0;
             strcpy(igm.label, "/ENDSEX");
             igm.mode = 1;
             return 2;
         }
         if (sameto("/FEMALE", igm_command)) {
-            if (lun.userid[0x8c] == 'F') return 0;
+            if (lun.userid[140] == 'F') return 0;
             strcpy(igm.label, "/ENDSEX");
             igm.mode = 1;
             return 2;
         }
         if (sameto("/ADULT", igm_command)) {
 #ifdef GCWINNT
-            if (((unsigned char *)usaptr)[0xd4] >= adult_age) return 0;
+            if (((unsigned char *)usaptr)[212] >= adult_age) return 0;
 #else
             if ((unsigned char)usaptr->age >= adult_age) return 0;
 #endif
