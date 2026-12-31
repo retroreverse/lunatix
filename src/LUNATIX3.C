@@ -2,11 +2,9 @@
 
 #ifdef GCWINNT
 /* Handle the patient's social action command.
- * Original address: 0x0041A03C.
  */
 #else
 /* Handle the patient's social action command.
- * Original address: 0004:0000.
  */
 #endif
 int getaction(void)
@@ -362,11 +360,9 @@ int getaction(void)
 
 #ifdef GCWINNT
 /* Describe the use of a defensive item.
- * Original address: 0x0041B2DC.
  */
 #else
 /* Describe the use of a defensive item.
- * Original address: 0004:12BB.
  */
 #endif
 char * getdefuse(short n)
@@ -390,22 +386,18 @@ char * getdefuse(short n)
 
 #ifdef GCWINNT
 /* Read the first answer character in upper case.
- * Original address: 0x0041B40F.
  */
 #else
 /* Read the first answer character in upper case.
- * Original address: 0004:140C.
  */
 #endif
 char getyesno(void) { char c; rstrin(); c=input[0]; if(c=='n'||c=='N') return 'N'; if(c=='y'||c=='Y') return 'Y'; return '*'; }
 
 #ifdef GCWINNT
 /* Describe the use of a weapon.
- * Original address: 0x0041B434.
  */
 #else
 /* Describe the use of a weapon.
- * Original address: 0004:1445.
  */
 #endif
 char * getwepuse(short n)
@@ -429,11 +421,9 @@ char * getwepuse(short n)
 
 #ifdef GCWINNT
 /* Ask for the selected word used to describe the patient's room.
- * Original address: 0x0041B567.
  */
 #else
 /* Ask for the selected word used to describe the patient's room.
- * Original address: 0004:1596.
  */
 #endif
 void qmadlib(short n)
@@ -448,11 +438,9 @@ void qmadlib(short n)
 
 #ifdef GCWINNT
 /* Translate a background color number.
- * Original address: 0x0041B5D6.
  */
 #else
 /* Translate a background color number.
- * Original address: 0004:1610.
  */
 #endif
 int background(int n)
@@ -465,11 +453,9 @@ int background(int n)
 
 #ifdef GCWINNT
 /* Translate a foreground color number.
- * Original address: 0x0041B62F.
  */
 #else
 /* Translate a foreground color number.
- * Original address: 0004:165D.
  */
 #endif
 int foreground(int n)
@@ -496,11 +482,9 @@ int foreground(int n)
 
 #ifdef GCWINNT
 /* Find the maximum hit points for a level.
- * Original address: 0x0041B6D8.
  */
 #else
 /* Find the maximum hit points for a level.
- * Original address: 0004:16EA.
  */
 #endif
 short getmaxhits(short level)
@@ -523,11 +507,9 @@ short getmaxhits(short level)
 
 #ifdef GCWINNT
 /* Find the healing amount for a level.
- * Original address: 0x0041B75C.
  */
 #else
 /* Find the healing amount for a level.
- * Original address: 0004:1758.
  */
 #endif
 short healahit(int level)
@@ -550,11 +532,9 @@ short healahit(int level)
 
 #ifdef GCWINNT
 /* Look up the nurse's name.
- * Original address: 0x0041B7D4.
  */
 #else
 /* Look up the nurse's name.
- * Original address: 0004:17C6.
  */
 #endif
 char * nursename(short n)
@@ -576,11 +556,9 @@ char * nursename(short n)
 
 #ifdef GCWINNT
 /* Look up a weapon's name.
- * Original address: 0x0041B8E1.
  */
 #else
 /* Look up a weapon's name.
- * Original address: 0004:18ED.
  */
 #endif
 char * getwepname(short n)
@@ -604,11 +582,9 @@ char * getwepname(short n)
 
 #ifdef GCWINNT
 /* Look up an armor name.
- * Original address: 0x0041BA14.
  */
 #else
 /* Look up an armor name.
- * Original address: 0004:1A3E.
  */
 #endif
 char * getdefname(short level)
@@ -632,11 +608,9 @@ char * getdefname(short level)
 
 #ifdef GCWINNT
 /* Choose the possessive pronoun for this sex.
- * Original address: 0x0041BB47.
  */
 #else
 /* Choose the possessive pronoun for this sex.
- * Original address: 0004:1B8F.
  */
 #endif
 char * hisher(char c)
@@ -647,11 +621,9 @@ char * hisher(char c)
 
 #ifdef GCWINNT
 /* Update the patient's entry in the online list.
- * Original address: 0x0041BB80.
  */
 #else
 /* Update the patient's entry in the online list.
- * Original address: 0004:1BDE.
  */
 #endif
 void saveonlinestat(int n)
@@ -689,11 +661,9 @@ void saveonlinestat(int n)
 
 #ifdef GCWINNT
 /* Remove a patient from the online list and optionally announce it.
- * Original address: 0x0041BDDB.
  */
 #else
 /* Remove a patient from the online list and optionally announce it.
- * Original address: 0004:1E99.
  */
 #endif
 void removeonline(char *key, int notify)
@@ -731,11 +701,9 @@ void removeonline(char *key, int notify)
 
 #ifdef GCWINNT
 /* Trim spaces from both ends of text.
- * Original address: 0x0041BF94.
  */
 #else
 /* Trim spaces from both ends of text.
- * Original address: 0004:2092.
  */
 #endif
 char * alltrim(char *text)
@@ -750,11 +718,9 @@ char * alltrim(char *text)
 
 #ifdef GCWINNT
 /* Remove trailing spaces in place.
- * Original address: 0x0041BFD1.
  */
 #else
 /* Remove trailing spaces in place.
- * Original address: 0004:2111.
  */
 #endif
 void dotrim(char *text)
@@ -775,11 +741,9 @@ void dotrim(char *text)
 
 #ifdef GCWINNT
 /* Age the records, rebuild the scores and rotate the hospital files.
- * Original address: 0x0041C042.
  */
 #else
 /* Age the records, rebuild the scores and rotate the hospital files.
- * Original address: 0004:21A2.
  */
 #endif
 void maint(void)
@@ -1013,11 +977,9 @@ void maint(void)
 
 #ifdef GCWINNT
 /* Replace one character with another throughout the text.
- * Original address: 0x0041CC8A.
  */
 #else
 /* Replace one character with another throughout the text.
- * Original address: 0004:2F83.
  */
 #endif
 char * replace(char *text, char from, char to)
@@ -1037,11 +999,9 @@ char * replace(char *text, char from, char to)
 
 #ifdef GCWINNT
 /* Enter the hospital text IGM with a fresh return position.
- * Original address: 0x0041CCE6.
  */
 #else
 /* Enter the hospital text IGM with a fresh return position.
- * Original address: 0004:3011.
  */
 #endif
 void text_before(void)
@@ -1058,11 +1018,9 @@ void text_before(void)
 
 #ifdef GCWINNT
 /* Clear the IGM values, working strings and saved positions.
- * Original address: 0x0041CD40.
  */
 #else
 /* Clear the IGM values, working strings and saved positions.
- * Original address: 0004:309B.
  */
 #endif
 void text_after(void)
@@ -1087,11 +1045,9 @@ void text_after(void)
 
 #ifdef GCWINNT
 /* Convert text to upper case.
- * Original address: 0x0041CDDA.
  */
 #else
 /* Convert text to upper case.
- * Original address: 0004:31D3.
  */
 #endif
 char * ucase(char *s)
@@ -1106,11 +1062,9 @@ char * ucase(char *s)
 
 #ifdef GCWINNT
 /* Convert text to lower case.
- * Original address: 0x0041CE27.
  */
 #else
 /* Convert text to lower case.
- * Original address: 0004:3263.
  */
 #endif
 char * lcase(char *text)
@@ -1125,11 +1079,9 @@ char * lcase(char *text)
 
 #ifdef GCWINNT
 /* Use lower-case vowels and upper-case consonants for this voice.
- * Original address: 0x0041CE74.
  */
 #else
 /* Use lower-case vowels and upper-case consonants for this voice.
- * Original address: 0004:32F3.
  */
 #endif
 char * ocase(char *text)
@@ -1151,11 +1103,9 @@ char * ocase(char *text)
 
 #ifdef GCWINNT
 /* Capitalize the words in the text.
- * Original address: 0x0041CF08.
  */
 #else
 /* Capitalize the words in the text.
- * Original address: 0004:33E0.
  */
 #endif
 char * mcase(char *p)
@@ -1171,11 +1121,9 @@ char * mcase(char *p)
 
 #ifdef GCWINNT
 /* Format the license check's result for its caller.
- * Original address: 0x0041CF7F.
  */
 #else
 /* Format the license check's result for its caller.
- * Original address: 0004:34AE.
  */
 #endif
 char * makecode(char *text, int a, int b, int c)
@@ -1208,11 +1156,9 @@ char * makecode(char *text, int a, int b, int c)
 
 #ifdef GCWINNT
 /* Append the compatibility note when the companion wall module is absent.
- * Original address: 0x0041D0CB.
  */
 #else
 /* Append the compatibility note when the companion wall module is absent.
- * Original address: 0004:3647.
  */
 #endif
 void lun_compatible(int number, char *text)
@@ -1233,22 +1179,18 @@ void lun_compatible(int number, char *text)
 
 #ifdef GCWINNT
 /* Print the prompt to press Enter.
- * Original address: 0x0041D14F.
  */
 #else
 /* Print the prompt to press Enter.
- * Original address: 0004:36E5.
  */
 #endif
 void pressenter(void) { setmbk(main_msgs); prfmsg(2); prf("%c[35C",27); rstmbk(); }
 
 #ifdef GCWINNT
 /* Save this patient's working state in host memory.
- * Original address: 0x0041D178.
  */
 #else
 /* Save this patient's working state in host memory.
- * Original address: 0004:3723.
  */
 #endif
 void memsave(void)
@@ -1262,11 +1204,9 @@ void memsave(void)
 
 #ifdef GCWINNT
 /* Restore this patient's working state from host memory.
- * Original address: 0x0041D1F7.
  */
 #else
 /* Restore this patient's working state from host memory.
- * Original address: 0004:37ED.
  */
 #endif
 void memload(void)
@@ -1280,11 +1220,9 @@ void memload(void)
 
 #ifdef GCWINNT
 /* Write the requested patient record to disk.
- * Original address: 0x0041D276.
  */
 #else
 /* Write the requested patient record to disk.
- * Original address: 0004:38B7.
  */
 #endif
 void savegame(short n)
@@ -1303,22 +1241,18 @@ void savegame(short n)
 
 #ifdef GCWINNT
 /* Look up the patient's class name.
- * Original address: 0x0041D344.
  */
 #else
 /* Look up the patient's class name.
- * Original address: 0004:3A11.
  */
 #endif
 char * getclassname(short n) { if(n==1) return "Homicidal Maniac"; if(n==2) return "Manic Depressive"; if(n==3) return "Paranoid Schizophrenic"; return "Undefined Class"; }
 
 #ifdef GCWINNT
 /* Print the opening menu.
- * Original address: 0x0041D378.
  */
 #else
 /* Print the opening menu.
- * Original address: 0004:3A4D.
  */
 #endif
 void showstartmenu(void)
@@ -1337,11 +1271,9 @@ void showstartmenu(void)
 
 #ifdef GCWINNT
 /* Save the patient and leave the hospital.
- * Original address: 0x0041D3BE.
  */
 #else
 /* Save the patient and leave the hospital.
- * Original address: 0004:3AA7.
  */
 #endif
 void exitgame(void)

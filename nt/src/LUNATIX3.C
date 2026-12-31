@@ -1,7 +1,6 @@
 #include "lunatix.h"
 
 /* Handle the patient's social action command.
- * Original address: 0x0041A03C.
  */
 int getaction(void)
 {
@@ -355,7 +354,6 @@ int getaction(void)
 }
 
 /* Describe the use of a defensive item.
- * Original address: 0x0041B2DC.
  */
 char * getdefuse(short n)
 {
@@ -377,12 +375,10 @@ char * getdefuse(short n)
 }
 
 /* Read the first answer character in upper case.
- * Original address: 0x0041B40F.
  */
 char getyesno(void) { char c; rstrin(); c=input[0]; if(c=='n'||c=='N') return 'N'; if(c=='y'||c=='Y') return 'Y'; return '*'; }
 
 /* Describe the use of a weapon.
- * Original address: 0x0041B434.
  */
 char * getwepuse(short n)
 {
@@ -404,7 +400,6 @@ char * getwepuse(short n)
 }
 
 /* Ask for the selected word used to describe the patient's room.
- * Original address: 0x0041B567.
  */
 void qmadlib(short n)
 {
@@ -417,7 +412,6 @@ void qmadlib(short n)
 }
 
 /* Translate a background color number.
- * Original address: 0x0041B5D6.
  */
 int background(int n)
 {
@@ -428,7 +422,6 @@ int background(int n)
 }
 
 /* Translate a foreground color number.
- * Original address: 0x0041B62F.
  */
 int foreground(int n)
 {
@@ -453,7 +446,6 @@ int foreground(int n)
 }
 
 /* Find the maximum hit points for a level.
- * Original address: 0x0041B6D8.
  */
 short getmaxhits(short level)
 {
@@ -474,7 +466,6 @@ short getmaxhits(short level)
 }
 
 /* Find the healing amount for a level.
- * Original address: 0x0041B75C.
  */
 short healahit(int level)
 {
@@ -495,7 +486,6 @@ short healahit(int level)
 }
 
 /* Look up the nurse's name.
- * Original address: 0x0041B7D4.
  */
 char * nursename(short n)
 {
@@ -515,7 +505,6 @@ char * nursename(short n)
 }
 
 /* Look up a weapon's name.
- * Original address: 0x0041B8E1.
  */
 char * getwepname(short n)
 {
@@ -537,7 +526,6 @@ char * getwepname(short n)
 }
 
 /* Look up an armor name.
- * Original address: 0x0041BA14.
  */
 char * getdefname(short level)
 {
@@ -559,7 +547,6 @@ char * getdefname(short level)
 }
 
 /* Choose the possessive pronoun for this sex.
- * Original address: 0x0041BB47.
  */
 char * hisher(char c)
 {
@@ -568,7 +555,6 @@ char * hisher(char c)
 }
 
 /* Update the patient's entry in the online list.
- * Original address: 0x0041BB80.
  */
 void saveonlinestat(int n)
 {
@@ -604,7 +590,6 @@ void saveonlinestat(int n)
 }
 
 /* Remove a patient from the online list and optionally announce it.
- * Original address: 0x0041BDDB.
  */
 void removeonline(char *key, int notify)
 {
@@ -640,7 +625,6 @@ void removeonline(char *key, int notify)
 }
 
 /* Trim spaces from both ends of text.
- * Original address: 0x0041BF94.
  */
 char * alltrim(char *text)
 {
@@ -653,7 +637,6 @@ char * alltrim(char *text)
 }
 
 /* Remove trailing spaces in place.
- * Original address: 0x0041BFD1.
  */
 void dotrim(char *text)
 {
@@ -672,7 +655,6 @@ void dotrim(char *text)
 }
 
 /* Age the records, rebuild the scores and rotate the hospital files.
- * Original address: 0x0041C042.
  */
 void maint(void)
 {
@@ -870,7 +852,6 @@ void maint(void)
 }
 
 /* Replace one character with another throughout the text.
- * Original address: 0x0041CC8A.
  */
 char * replace(char *text, char from, char to)
 {
@@ -888,7 +869,6 @@ char * replace(char *text, char from, char to)
 }
 
 /* Enter the hospital text IGM with a fresh return position.
- * Original address: 0x0041CCE6.
  */
 void text_before(void)
 {
@@ -903,7 +883,6 @@ void text_before(void)
 }
 
 /* Clear the IGM values, working strings and saved positions.
- * Original address: 0x0041CD40.
  */
 void text_after(void)
 {
@@ -926,7 +905,6 @@ void text_after(void)
 }
 
 /* Convert text to upper case.
- * Original address: 0x0041CDDA.
  */
 char * ucase(char *s)
 {
@@ -939,7 +917,6 @@ char * ucase(char *s)
 }
 
 /* Convert text to lower case.
- * Original address: 0x0041CE27.
  */
 char * lcase(char *text)
 {
@@ -952,7 +929,6 @@ char * lcase(char *text)
 }
 
 /* Use lower-case vowels and upper-case consonants for this voice.
- * Original address: 0x0041CE74.
  */
 char * ocase(char *text)
 {
@@ -972,7 +948,6 @@ char * ocase(char *text)
 }
 
 /* Capitalize the words in the text.
- * Original address: 0x0041CF08.
  */
 char * mcase(char *p)
 {
@@ -986,7 +961,6 @@ char * mcase(char *p)
 }
 
 /* Format the license check's result for its caller.
- * Original address: 0x0041CF7F.
  */
 char * makecode(char *text, int a, int b, int c)
 {
@@ -1017,7 +991,6 @@ char * makecode(char *text, int a, int b, int c)
 }
 
 /* Append the compatibility note when the companion wall module is absent.
- * Original address: 0x0041D0CB.
  */
 void lun_compatible(int number, char *text)
 {
@@ -1036,12 +1009,10 @@ void lun_compatible(int number, char *text)
 }
 
 /* Print the prompt to press Enter.
- * Original address: 0x0041D14F.
  */
 void pressenter(void) { setmbk(main_msgs); prfmsg(2); prf("%c[35C",27); rstmbk(); }
 
 /* Save this patient's working state in host memory.
- * Original address: 0x0041D178.
  */
 void memsave(void)
 {
@@ -1053,7 +1024,6 @@ void memsave(void)
 }
 
 /* Restore this patient's working state from host memory.
- * Original address: 0x0041D1F7.
  */
 void memload(void)
 {
@@ -1065,7 +1035,6 @@ void memload(void)
 }
 
 /* Write the requested patient record to disk.
- * Original address: 0x0041D276.
  */
 void savegame(short n)
 {
@@ -1082,12 +1051,10 @@ void savegame(short n)
 }
 
 /* Look up the patient's class name.
- * Original address: 0x0041D344.
  */
 char * getclassname(short n) { if(n==1) return "Homicidal Maniac"; if(n==2) return "Manic Depressive"; if(n==3) return "Paranoid Schizophrenic"; return "Undefined Class"; }
 
 /* Print the opening menu.
- * Original address: 0x0041D378.
  */
 void showstartmenu(void)
 {
@@ -1100,7 +1067,6 @@ void showstartmenu(void)
 }
 
 /* Save the patient and leave the hospital.
- * Original address: 0x0041D3BE.
  */
 void exitgame(void)
 {

@@ -124,11 +124,9 @@ int lunatix_state;
 
 #ifdef GCWINNT
 /* Open our files, read the options and register the hospital with the host.
- * Original address: 0x0040115C.
  */
 #else
 /* Open our files, read the options and register the hospital with the host.
- * Original address: 0002:0000.
  */
 #endif
 void init__lunatix(void)
@@ -254,11 +252,9 @@ void init__lunatix(void)
 
 #ifdef GCWINNT
 /* Check for news when a patient logs on.
- * Original address: 0x00401849.
  */
 #else
 /* Check for news when a patient logs on.
- * Original address: 0002:0673.
  */
 #endif
 int lunatix_logon(void)
@@ -273,11 +269,9 @@ int lunatix_logon(void)
 
 #ifdef GCWINNT
 /* Return control to the right hospital prompt.
- * Original address: 0x00401877.
  */
 #else
 /* Return control to the right hospital prompt.
- * Original address: 0002:06B0.
  */
 #endif
 short lunret(void)
@@ -306,11 +300,9 @@ short lunret(void)
 
 #ifdef GCWINNT
 /* Close the hospital files when the host shuts down.
- * Original address: 0x00401A0B.
  */
 #else
 /* Close the hospital files when the host shuts down.
- * Original address: 0002:089B.
  */
 #endif
 void lunsd(void)
@@ -327,11 +319,9 @@ void lunsd(void)
 
 #ifdef GCWINNT
 /* Send this line of input to the active part of the game.
- * Original address: 0x00401AF1.
  */
 #else
 /* Send this line of input to the active part of the game.
- * Original address: 0002:09CF.
  */
 #endif
 int mainhandler(void)
@@ -350,11 +340,9 @@ int mainhandler(void)
 
 #ifdef GCWINNT
 /* Admit a patient and collect the details for a new character.
- * Original address: 0x00401B77.
  */
 #else
 /* Admit a patient and collect the details for a new character.
- * Original address: 0002:0A75.
  */
 #endif
 int startgame(void)
@@ -637,11 +625,9 @@ ask_illness:
 
 #ifdef GCWINNT
 /* Handle the menu before a patient enters the hospital.
- * Original address: 0x0040277A.
  */
 #else
 /* Handle the menu before a patient enters the hospital.
- * Original address: 0002:15AE.
  */
 #endif
 int preplaymenu(void)
@@ -913,11 +899,9 @@ int preplaymenu(void)
 
 #ifdef GCWINNT
 /* Tell the host whether this patient is still in the game.
- * Original address: 0x00402F57.
  */
 #else
 /* Tell the host whether this patient is still in the game.
- * Original address: 0002:1D52.
  */
 #endif
 short inglobal(void)
@@ -933,11 +917,9 @@ short inglobal(void)
 
 #ifdef GCWINNT
 /* Handle commands in the hospital rooms.
- * Original address: 0x00402FCB.
  */
 #else
 /* Handle commands in the hospital rooms.
- * Original address: 0002:1DDC.
  */
 #endif
 int playgame(void)
@@ -3118,11 +3100,9 @@ int playgame(void)
 
 #ifdef GCWINNT
 /* Show the room and apply its entry effects.
- * Original address: 0x00408FE5.
  */
 #else
 /* Show the room and apply its entry effects.
- * Original address: 0002:7ED7.
  */
 #endif
 void displayroom(short room)
@@ -3440,11 +3420,9 @@ finish_room:
 
 #ifdef GCWINNT
 /* Expand our color codes and print the text.
- * Original address: 0x004099E2.
  */
 #else
 /* Expand our color codes and print the text.
- * Original address: 0002:88A1.
  */
 #endif
 void printcolor(char *p)
@@ -3454,11 +3432,9 @@ void printcolor(char *p)
 
 #ifdef GCWINNT
 /* Continue a pending player scan or IGM command.
- * Original address: 0x00409A1D.
  */
 #else
 /* Continue a pending player scan or IGM command.
- * Original address: 0002:88DE.
  */
 #endif
 void lunatix_status(void)
@@ -4135,11 +4111,9 @@ void lunatix_status(void)
 
 #ifdef GCWINNT
 /* Show today's or yesterday's hospital news.
- * Original address: 0x0040B9BC.
  */
 #else
 /* Show today's or yesterday's hospital news.
- * Original address: 0002:A8E0.
  */
 #endif
 void viewdaily(int flag)
@@ -4159,22 +4133,18 @@ void viewdaily(int flag)
 
 #ifdef GCWINNT
 /* Print the command prompt for this room.
- * Original address: 0x0040BA53.
  */
 #else
 /* Print the command prompt for this room.
- * Original address: 0002:A978.
  */
 #endif
 void showmainprompt(void) { setcolor(9,0); showroomprompt(lun.room); usrptr->substt=20; outprf(usrnum); }
 
 #ifdef GCWINNT
 /* Play a round of combat and settle the result.
- * Original address: 0x0040BA89.
  */
 #else
 /* Play a round of combat and settle the result.
- * Original address: 0002:A9B6.
  */
 #endif
 int attack(int flag)
@@ -4453,11 +4423,9 @@ oth.weapon=foe_weapon;
 
 #ifdef GCWINNT
 /* Save the patient when the connection drops.
- * Original address: 0x0040C909.
  */
 #else
 /* Save the patient when the connection drops.
- * Original address: 0002:B7F2.
  */
 #endif
 void lunatix_huprou(void)
@@ -4467,11 +4435,9 @@ void lunatix_huprou(void)
 
 #ifdef GCWINNT
 /* Find the level earned by this much experience.
- * Original address: 0x0040C926.
  */
 #else
 /* Find the level earned by this much experience.
- * Original address: 0002:B818.
  */
 #endif
 short findthelevel(long value)
@@ -4486,11 +4452,9 @@ short findthelevel(long value)
 
 #ifdef GCWINNT
 /* Copy a game file using the shared file buffer.
- * Original address: 0x0040C956.
  */
 #else
 /* Copy a game file using the shared file buffer.
- * Original address: 0002:B852.
  */
 #endif
 void syscopy(char *from,char *to)
@@ -4529,11 +4493,9 @@ void syscopy(char *from,char *to)
 
 #ifdef GCWINNT
 /* Fill in the patient and hospital names in a message.
- * Original address: 0x0040C9E2.
  */
 #else
 /* Fill in the patient and hospital names in a message.
- * Original address: 0002:B925.
  */
 #endif
 char * setstring(char *s,char *a,char *b)
@@ -4556,22 +4518,18 @@ char * setstring(char *s,char *a,char *b)
 
 #ifdef GCWINNT
 /* Set the host's input limit for the next answer.
- * Original address: 0x0040CA70.
  */
 #else
 /* Set the host's input limit for the next answer.
- * Original address: 0002:B9C5.
  */
 #endif
 void setinputlen(int n) { int result; result=btumil(usrnum,n); btuxnf(usrnum,0,19); if(result) { } }
 
 #ifdef GCWINNT
 /* Continue the hospital's purchases, questions and special encounters.
- * Original address: 0x0040CAA0.
  */
 #else
 /* Continue the hospital's purchases, questions and special encounters.
- * Original address: 0002:BA06.
  */
 #endif
 int special(void)

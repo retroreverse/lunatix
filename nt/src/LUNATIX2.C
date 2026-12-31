@@ -1,7 +1,6 @@
 #include "lunatix.h"
 
 /* Show the patient's equipment, money and condition.
- * Original address: 0x0040F350.
  */
 void viewstats(void)
 {
@@ -38,7 +37,6 @@ void viewstats(void)
 }
 
 /* Show the patient editor's current page.
- * Original address: 0x0040F615.
  */
 void viewedit(void)
 {
@@ -97,7 +95,6 @@ void viewedit(void)
 }
 
 /* Translate the game's backtick colors for the terminal.
- * Original address: 0x0040FBB9.
  */
 char * colorcode(char *text,int allow_same)
 {
@@ -162,7 +159,6 @@ char * colorcode(char *text,int allow_same)
 }
 
 /* Work out the gold award for this opponent.
- * Original address: 0x004103F0.
  */
 long goldfromeach(int n)
 {
@@ -183,7 +179,6 @@ long goldfromeach(int n)
 }
 
 /* Work out the experience award for this level.
- * Original address: 0x00410474.
  */
 long expfromeach(int level)
 {
@@ -204,7 +199,6 @@ long expfromeach(int level)
 }
 
 /* Find the minimum hit points for this monster level.
- * Original address: 0x004104F8.
  */
 int monminhp(int n)
 {
@@ -225,7 +219,6 @@ int monminhp(int n)
 }
 
 /* Print the choices available in this room.
- * Original address: 0x0041057C.
  */
 void showroomprompt(short mode)
 {
@@ -317,7 +310,6 @@ void showroomprompt(short mode)
 }
 
 /* Look up an inventory item's name.
- * Original address: 0x00410A58.
  */
 char * itemname(int item)
 {
@@ -346,7 +338,6 @@ char * itemname(int item)
 }
 
 /* Handle the patient's mail choices.
- * Original address: 0x00410C11.
  */
 int processmail(void)
 {
@@ -405,7 +396,6 @@ int processmail(void)
 }
 
 /* Look up the price of a weapon.
- * Original address: 0x00410F0C.
  */
 long weaponcost(short n)
 {
@@ -426,7 +416,6 @@ long weaponcost(short n)
 }
 
 /* Pad the text to the requested display width.
- * Original address: 0x00410F9C.
  */
 char * pad(char *text, short width)
 {
@@ -437,7 +426,6 @@ char * pad(char *text, short width)
 }
 
 /* Add leading spaces to reach the requested width.
- * Original address: 0x00410FE0.
  */
 char * prefix(char *text, short width)
 {
@@ -452,7 +440,6 @@ char * prefix(char *text, short width)
 }
 
 /* Remove incomplete color codes from the end of text.
- * Original address: 0x00411052.
  */
 char * fixlen(char *text)
 {
@@ -470,7 +457,6 @@ char * fixlen(char *text)
 }
 
 /* Record the escape and show the appropriate news.
- * Original address: 0x004110BF.
  */
 void escaped(int mode)
 {
@@ -539,7 +525,6 @@ void escaped(int mode)
 }
 
 /* Show what the patient is carrying.
- * Original address: 0x0041169D.
  */
 void listitems(void)
 {
@@ -588,7 +573,6 @@ void listitems(void)
 }
 
 /* Turn the loan day digit into a readable due date.
- * Original address: 0x004118B3.
  */
 char * loanpaytext(unsigned char digit)
 {
@@ -602,7 +586,6 @@ char * loanpaytext(unsigned char digit)
 }
 
 /* Load the lines used for the hospital wall.
- * Original address: 0x004118F9.
  */
 void initwall(void)
 {
@@ -619,7 +602,6 @@ void initwall(void)
 }
 
 /* Expand the game's message substitutions.
- * Original address: 0x00411A6D.
  */
 char * mcicode(char *text)
 {
@@ -695,7 +677,6 @@ char * mcicode(char *text)
 }
 
 /* Load a patient record using the requested search mode.
- * Original address: 0x00411F25.
  */
 void loadplayer(char *text,int mode)
 {
@@ -721,7 +702,6 @@ void loadplayer(char *text,int mode)
 }
 
 /* Start a patient search by name.
- * Original address: 0x00412013.
  */
 void findplayer(char *p)
 {
@@ -732,7 +712,6 @@ void findplayer(char *p)
 }
 
 /* Set up a patient's saved record.
- * Original address: 0x00412089.
  */
 int PlayerInit(char *text)
 {
@@ -778,7 +757,6 @@ int PlayerInit(char *text)
 }
 
 /* Give the readable name of a room.
- * Original address: 0x004122C3.
  */
 char * whereat(int room)
 {
@@ -821,7 +799,6 @@ char * whereat(int room)
 }
 
 /* Build the list of installed IGM adventures.
- * Original address: 0x004125A2.
  */
 int buildigmlist(void)
 {
@@ -867,7 +844,6 @@ int buildigmlist(void)
 }
 
 /* Clear the patient record and set its starting values.
- * Original address: 0x00412A18.
  */
 void blankplayer(void)
 {
@@ -904,7 +880,6 @@ void blankplayer(void)
 }
 
 /* Look up the attack bonus for a weapon.
- * Original address: 0x00412B9F.
  */
 int weaponadd(int n)
 {
@@ -925,7 +900,6 @@ int weaponadd(int n)
 }
 
 /* Look up the protection supplied by armor.
- * Original address: 0x00412C26.
  */
 int defenseadd(int n)
 {
@@ -946,7 +920,6 @@ int defenseadd(int n)
 }
 
 /* Find the experience required for the next level.
- * Original address: 0x00412CAA.
  */
 long uptonext(int level)
 {
@@ -966,7 +939,6 @@ long uptonext(int level)
 }
 
 /* Roll the strength of a combat hit.
- * Original address: 0x00412D27.
  */
 int gethitlev(int first, int second, float low, float high)
 {
@@ -991,7 +963,6 @@ int gethitlev(int first, int second, float low, float high)
 }
 
 /* Explain the selected patient editor field.
- * Original address: 0x00412DB3.
  */
 void showedithelp(int n)
 {
@@ -1188,7 +1159,6 @@ void showedithelp(int n)
 }
 
 /* Apply an answer in the patient editor.
- * Original address: 0x00413390.
  */
 void changeplayer(void)
 {
@@ -1393,7 +1363,6 @@ void changeplayer(void)
 }
 
 /* Copy the requested part of a string.
- * Original address: 0x00413985.
  */
 char * midstring(char *text,int first,int last)
 {
@@ -1414,7 +1383,6 @@ char * midstring(char *text,int first,int last)
 }
 
 /* Show the hospital map.
- * Original address: 0x004139D4.
  */
 void viewmap(void)
 {
@@ -1464,37 +1432,30 @@ void viewmap(void)
 }
 
 /* Check the patient's inventory for an item.
- * Original address: 0x00413C2F.
  */
 int hasitem(int n) { int found=0; if(n>=0 && n<=18 && lun.items[n]=='*') found=1; return found; }
 
 /* Add an item to the patient's inventory.
- * Original address: 0x00413C52.
  */
 void giveitem(int n) { if(n>=0 && n<=18) lun.items[n]='*'; }
 
 /* Take an item from the patient's inventory.
- * Original address: 0x00413C6A.
  */
 void removeitem(int n) { if(n>=0 && n<=18) lun.items[n]=' '; }
 
 /* Check a patient condition flag.
- * Original address: 0x00413C82.
  */
 int hasstat(short n) { int found=0; if(n>=0 && n<25 && lun.stats[n]=='*') found=1; return found; }
 
 /* Set a patient condition flag.
- * Original address: 0x00413CAA.
  */
 void givestat(short n) { if(n>=0 && n<25) lun.stats[n]='*'; }
 
 /* Clear a patient condition flag.
- * Original address: 0x00413CC7.
  */
 void removestat(short n) { if(n>=0 && n<25) lun.stats[n]=' '; }
 
 /* Pick a random line from a text file.
- * Original address: 0x00413CE4.
  */
 char * randomline(char *name)
 {
@@ -1507,7 +1468,6 @@ char * randomline(char *name)
 }
 
 /* Read a numbered line from a text file.
- * Original address: 0x00413DDF.
  */
 char * readline(short n,char *name)
 {
@@ -1518,12 +1478,10 @@ char * readline(short n,char *name)
 }
 
 /* Check whether patients can meet in this room.
- * Original address: 0x00413E8B.
  */
 int issharedroom(int n) { if(n==3 || n==4 || n==21) return 1; return 0; }
 
 /* Exchange two entries in the score sort.
- * Original address: 0x00413EAB.
  */
 void qswitch(int first, int second)
 {
@@ -1537,7 +1495,6 @@ void qswitch(int first, int second)
 }
 
 /* Sort the score entries by experience.
- * Original address: 0x00413EF9.
  */
 void qshell(int count)
 {
@@ -1559,7 +1516,6 @@ void qshell(int count)
 }
 
 /* Interpret an IGM value or command.
- * Original address: 0x00413F67.
  */
 int getigmval(char *text)
 {
@@ -1945,7 +1901,6 @@ int getigmval(char *text)
 }
 
 /* Read the hospital's configuration file.
- * Original address: 0x0041527E.
  */
 void cnfload(void)
 {
@@ -2100,7 +2055,6 @@ void cnfload(void)
 }
 
 /* Show the configuration editor.
- * Original address: 0x00415CEC.
  */
 void configedit(void)
 {
@@ -2122,7 +2076,6 @@ void configedit(void)
 }
 
 /* Explain the selected configuration field.
- * Original address: 0x00415EC0.
  */
 void showeditcnf(int n)
 {
@@ -2280,7 +2233,6 @@ void showeditcnf(int n)
 }
 
 /* Apply an answer in the configuration editor.
- * Original address: 0x00416412.
  */
 void changecnf(void)
 {
@@ -2399,7 +2351,6 @@ void changecnf(void)
 }
 
 /* Write the hospital's configuration file.
- * Original address: 0x00416917.
  */
 void cnfsave(void)
 {
@@ -2431,7 +2382,6 @@ void cnfsave(void)
 }
 
 /* Assign a value to an IGM variable.
- * Original address: 0x00416B6D.
  */
 void setval(char *p)
 {
@@ -2464,7 +2414,6 @@ void setval(char *p)
 }
 
 /* Evaluate an IGM condition.
- * Original address: 0x00416DF6.
  */
 int ifval(char *text)
 {
@@ -2518,7 +2467,6 @@ int ifval(char *text)
 }
 
 /* Interpret an IGM random-number expression.
- * Original address: 0x0041701C.
  */
 int igmrand(char *text)
 {
@@ -2543,7 +2491,6 @@ int igmrand(char *text)
 }
 
 /* Copy text into the requested IGM variable.
- * Original address: 0x004170F1.
  */
 void copyto(char * text)
 {
@@ -2559,7 +2506,6 @@ void copyto(char * text)
 }
 
 /* Change the case of text in the requested way.
- * Original address: 0x0041716B.
  */
 void swapcase(char *text, int mode)
 {
@@ -2592,7 +2538,6 @@ void swapcase(char *text, int mode)
 }
 
 /* Remove unwanted characters from IGM text.
- * Original address: 0x004172A0.
  */
 void stripit(char *text)
 {
@@ -2611,7 +2556,6 @@ void stripit(char *text)
 }
 
 /* Evaluate an IGM string expression.
- * Original address: 0x00417311.
  */
 void string_e(char *p)
 {
@@ -2628,7 +2572,6 @@ void string_e(char *p)
 }
 
 /* Select part of an IGM string.
- * Original address: 0x004173EE.
  */
 void string_mid(char *s)
 {
@@ -2658,7 +2601,6 @@ void string_mid(char *s)
 }
 
 /* Test the end of an IGM string.
- * Original address: 0x0041750C.
  */
 int string_endswith(char *text)
 {
@@ -2692,7 +2634,6 @@ int string_endswith(char *text)
 }
 
 /* Test the beginning of an IGM string.
- * Original address: 0x0041771F.
  */
 int string_beginswith(char *s)
 {
@@ -2726,7 +2667,6 @@ int string_beginswith(char *s)
 }
 
 /* Find text within an IGM string.
- * Original address: 0x00417932.
  */
 int string_inside(char *text)
 {
@@ -2760,7 +2700,6 @@ int string_inside(char *text)
 }
 
 /* Compare two IGM strings.
- * Original address: 0x00417B45.
  */
 int string_sameas(char *p)
 {
@@ -2794,7 +2733,6 @@ int string_sameas(char *p)
 }
 
 /* Show the hospital's hall of fame.
- * Original address: 0x00417D58.
  */
 void hallfame(void)
 {
@@ -2820,7 +2758,6 @@ void hallfame(void)
 }
 
 /* List the patients in this room.
- * Original address: 0x00417E61.
  */
 void whoishere(void)
 {
@@ -2848,7 +2785,6 @@ void whoishere(void)
 }
 
 /* Build a terminal color sequence.
- * Original address: 0x00417F84.
  */
 char * makecolor(int forecode, int backcode, int attribute)
 {
@@ -2879,12 +2815,10 @@ char * makecolor(int forecode, int backcode, int attribute)
 }
 
 /* Select the foreground and background colors.
- * Original address: 0x00418144.
  */
 void setcolor(int a,int b) { prf("%s",makecolor(a,b,0)); }
 
 /* Look up a prompt in the message file.
- * Original address: 0x00418167.
  */
 char * prompt(int n)
 {
@@ -2952,7 +2886,6 @@ char * prompt(int n)
 }
 
 /* Append a letter to the hospital mail file.
- * Original address: 0x004184FD.
  */
 void writemail(char *first, char *second, char *text, int value)
 {
@@ -2967,7 +2900,6 @@ void writemail(char *first, char *second, char *text, int value)
 }
 
 /* Read the patient's next letter.
- * Original address: 0x0041856E.
  */
 void readmail(void)
 {
@@ -2984,7 +2916,6 @@ void readmail(void)
 }
 
 /* Enter an IGM, optionally saving the return position.
- * Original address: 0x004185DF.
  */
 void goigm(char *name, char *label, int save)
 {
@@ -3044,7 +2975,6 @@ void goigm(char *name, char *label, int save)
 }
 
 /* Place the patient back in the game.
- * Original address: 0x004188C1.
  */
 void begngame(void)
 {
@@ -3067,7 +2997,6 @@ void begngame(void)
 }
 
 /* Reload the requested patient record and its file position.
- * Original address: 0x00418952.
  */
 void reload(int which)
 {
@@ -3084,12 +3013,10 @@ void reload(int which)
 }
 
 /* Move the terminal cursor to a row and column.
- * Original address: 0x004189D9.
  */
 void position(int row,int column) { sprintf(text1,"%c[%d;%dH",27,column,row); prf(text1); }
 
 /* List the patients currently playing.
- * Original address: 0x00418A03.
  */
 void listonline(void)
 {
@@ -3126,12 +3053,10 @@ void listonline(void)
 }
 
 /* Check whether a character is a vowel.
- * Original address: 0x00418BE3.
  */
 int isvowel(char c) { int found=0; if(c=='a'||c=='A'||c=='e'||c=='E'||c=='i'||c=='I'||c=='o'||c=='O'||c=='u'||c=='U') found=1; return found; }
 
 /* Check a proposed patient name.
- * Original address: 0x00418C1C.
  */
 int validatename(char *text)
 {
@@ -3154,7 +3079,6 @@ int validatename(char *text)
 }
 
 /* Append a maintenance or error marker to the hospital log.
- * Original address: 0x00418CB2.
  */
 void tag(int reason)
 {
@@ -3188,7 +3112,6 @@ void tag(int reason)
 }
 
 /* Pick and display a title screen.
- * Original address: 0x00418EF9.
  */
 void showtitle(void)
 {
@@ -3201,7 +3124,6 @@ void showtitle(void)
 }
 
 /* Make the four-character code used by the game.
- * Original address: 0x00418F2F.
  */
 char * newcode(void)
 {
@@ -3214,7 +3136,6 @@ char * newcode(void)
 }
 
 /* Add this patient to the online list.
- * Original address: 0x00418F72.
  */
 void addonline(void)
 {
@@ -3250,7 +3171,6 @@ void addonline(void)
 }
 
 /* Look up a monster's name.
- * Original address: 0x00419120.
  */
 char * monstername(int n)
 {
@@ -3264,12 +3184,10 @@ char * monstername(int n)
 }
 
 /* Roll a number between the supplied limits.
- * Original address: 0x00419198.
  */
 int getrandom(int low,int high) { if(low>high) return 0; if(low==0 && high==0) return 0; return rand()%(high+1-low)+low; }
 
 /* Remove control characters from the text.
- * Original address: 0x004191CA.
  */
 char * absolute(char *p)
 {
@@ -3279,7 +3197,6 @@ char * absolute(char *p)
 }
 
 /* Strip game color codes from text.
- * Original address: 0x0041920C.
  */
 char * removecolor(char *p)
 {
@@ -3291,7 +3208,6 @@ char * removecolor(char *p)
 }
 
 /* Scale a long value by a random factor.
- * Original address: 0x0041926B.
  */
 long getlongvalue(long amount,float low,float high)
 {
@@ -3307,7 +3223,6 @@ long getlongvalue(long amount,float low,float high)
 }
 
 /* Scale an integer value by a random factor.
- * Original address: 0x004192CB.
  */
 int getvalue(int a,float b,float c)
 {
@@ -3326,7 +3241,6 @@ int getvalue(int a,float b,float c)
 }
 
 /* Send speech to the other patients who can hear it.
- * Original address: 0x00419357.
  */
 void saystuff(char *text, int mode, int room)
 {
@@ -3386,7 +3300,6 @@ void saystuff(char *text, int mode, int room)
 }
 
 /* Explain that both licensed player slots are already occupied.
- * Original address: 0x0041968B.
  */
 void showstart78(void)
 {
@@ -3408,7 +3321,6 @@ void showstart78(void)
 }
 
 /* Send a private message to another patient.
- * Original address: 0x0041974F.
  */
 void whisper(char *who,char *text)
 {
@@ -3461,7 +3373,6 @@ void whisper(char *who,char *text)
 }
 
 /* Deliver text to the named online patient.
- * Original address: 0x0041996D.
  */
 void direct(char *who,char *text,int room)
 {
@@ -3529,12 +3440,10 @@ void direct(char *who,char *text,int room)
 }
 
 /* Clear the pending game-won flag.
- * Original address: 0x00419CC1.
  */
 void game_just_won(void) { game_won=0; }
 
 /* Announce the winner to the other patients.
- * Original address: 0x00419CCB.
  */
 void notifywin(void)
 {
@@ -3544,12 +3453,10 @@ void notifywin(void)
 }
 
 /* Format today's date for the game files.
- * Original address: 0x00419D0C.
  */
 char * make_date(void) { strcpy(color_buf,ncdate(today())); return color_buf; }
 
 /* Format the current time for the game files.
- * Original address: 0x00419D2D.
  */
 char * make_time(void)
 {
@@ -3576,7 +3483,6 @@ char * make_time(void)
 }
 
 /* Describe an action and its result to the room.
- * Original address: 0x00419DFF.
  */
 void action(char *text, char *message, char *success)
 {

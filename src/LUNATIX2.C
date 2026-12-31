@@ -2,11 +2,9 @@
 
 #ifdef GCWINNT
 /* Show the patient's equipment, money and condition.
- * Original address: 0x0040F350.
  */
 #else
 /* Show the patient's equipment, money and condition.
- * Original address: 0003:0000.
  */
 #endif
 void viewstats(void)
@@ -45,11 +43,9 @@ void viewstats(void)
 
 #ifdef GCWINNT
 /* Show the patient editor's current page.
- * Original address: 0x0040F615.
  */
 #else
 /* Show the patient editor's current page.
- * Original address: 0003:031C.
  */
 #endif
 void viewedit(void)
@@ -110,11 +106,9 @@ void viewedit(void)
 
 #ifdef GCWINNT
 /* Translate the game's backtick colors for the terminal.
- * Original address: 0x0040FBB9.
  */
 #else
 /* Translate the game's backtick colors for the terminal.
- * Original address: 0003:0979.
  */
 #endif
 char * colorcode(char *text,int allow_same)
@@ -185,11 +179,9 @@ char * colorcode(char *text,int allow_same)
 
 #ifdef GCWINNT
 /* Work out the gold award for this opponent.
- * Original address: 0x004103F0.
  */
 #else
 /* Work out the gold award for this opponent.
- * Original address: 0003:12B8.
  */
 #endif
 long goldfromeach(int n)
@@ -212,11 +204,9 @@ long goldfromeach(int n)
 
 #ifdef GCWINNT
 /* Work out the experience award for this level.
- * Original address: 0x00410474.
  */
 #else
 /* Work out the experience award for this level.
- * Original address: 0003:1389.
  */
 #endif
 long expfromeach(int level)
@@ -239,11 +229,9 @@ long expfromeach(int level)
 
 #ifdef GCWINNT
 /* Find the minimum hit points for this monster level.
- * Original address: 0x004104F8.
  */
 #else
 /* Find the minimum hit points for this monster level.
- * Original address: 0003:145A.
  */
 #endif
 int monminhp(int n)
@@ -266,11 +254,9 @@ int monminhp(int n)
 
 #ifdef GCWINNT
 /* Print the choices available in this room.
- * Original address: 0x0041057C.
  */
 #else
 /* Print the choices available in this room.
- * Original address: 0003:14C8.
  */
 #endif
 void showroomprompt(short mode)
@@ -364,11 +350,9 @@ void showroomprompt(short mode)
 
 #ifdef GCWINNT
 /* Look up an inventory item's name.
- * Original address: 0x00410A58.
  */
 #else
 /* Look up an inventory item's name.
- * Original address: 0003:19E8.
  */
 #endif
 char * itemname(int item)
@@ -399,11 +383,9 @@ char * itemname(int item)
 
 #ifdef GCWINNT
 /* Handle the patient's mail choices.
- * Original address: 0x00410C11.
  */
 #else
 /* Handle the patient's mail choices.
- * Original address: 0003:1BE1.
  */
 #endif
 int processmail(void)
@@ -474,11 +456,9 @@ int processmail(void)
 
 #ifdef GCWINNT
 /* Look up the price of a weapon.
- * Original address: 0x00410F0C.
  */
 #else
 /* Look up the price of a weapon.
- * Original address: 0003:1FE2.
  */
 #endif
 long weaponcost(short n)
@@ -501,11 +481,9 @@ long weaponcost(short n)
 
 #ifdef GCWINNT
 /* Pad the text to the requested display width.
- * Original address: 0x00410F9C.
  */
 #else
 /* Pad the text to the requested display width.
- * Original address: 0003:20B3.
  */
 #endif
 char * pad(char *text, short width)
@@ -518,11 +496,9 @@ char * pad(char *text, short width)
 
 #ifdef GCWINNT
 /* Add leading spaces to reach the requested width.
- * Original address: 0x00410FE0.
  */
 #else
 /* Add leading spaces to reach the requested width.
- * Original address: 0003:212A.
  */
 #endif
 char * prefix(char *text, short width)
@@ -539,11 +515,9 @@ char * prefix(char *text, short width)
 
 #ifdef GCWINNT
 /* Remove incomplete color codes from the end of text.
- * Original address: 0x00411052.
  */
 #else
 /* Remove incomplete color codes from the end of text.
- * Original address: 0003:220B.
  */
 #endif
 char * fixlen(char *text)
@@ -573,11 +547,9 @@ char * fixlen(char *text)
 
 #ifdef GCWINNT
 /* Record the escape and show the appropriate news.
- * Original address: 0x004110BF.
  */
 #else
 /* Record the escape and show the appropriate news.
- * Original address: 0003:229C.
  */
 #endif
 void escaped(int mode)
@@ -648,11 +620,9 @@ void escaped(int mode)
 
 #ifdef GCWINNT
 /* Show what the patient is carrying.
- * Original address: 0x0041169D.
  */
 #else
 /* Show what the patient is carrying.
- * Original address: 0003:2A96.
  */
 #endif
 void listitems(void)
@@ -703,11 +673,9 @@ void listitems(void)
 
 #ifdef GCWINNT
 /* Turn the loan day digit into a readable due date.
- * Original address: 0x004118B3.
  */
 #else
 /* Turn the loan day digit into a readable due date.
- * Original address: 0003:2CCD.
  */
 #endif
 char * loanpaytext(unsigned char digit)
@@ -723,11 +691,9 @@ char * loanpaytext(unsigned char digit)
 
 #ifdef GCWINNT
 /* Load the lines used for the hospital wall.
- * Original address: 0x004118F9.
  */
 #else
 /* Load the lines used for the hospital wall.
- * Original address: 0003:2D1E.
  */
 #endif
 void initwall(void)
@@ -746,11 +712,9 @@ void initwall(void)
 
 #ifdef GCWINNT
 /* Expand the game's message substitutions.
- * Original address: 0x00411A6D.
  */
 #else
 /* Expand the game's message substitutions.
- * Original address: 0003:2F57.
  */
 #endif
 char * mcicode(char *text)
@@ -836,11 +800,9 @@ char * mcicode(char *text)
 
 #ifdef GCWINNT
 /* Load a patient record using the requested search mode.
- * Original address: 0x00411F25.
  */
 #else
 /* Load a patient record using the requested search mode.
- * Original address: 0003:36BC.
  */
 #endif
 void loadplayer(char *text,int mode)
@@ -868,11 +830,9 @@ void loadplayer(char *text,int mode)
 
 #ifdef GCWINNT
 /* Start a patient search by name.
- * Original address: 0x00412013.
  */
 #else
 /* Start a patient search by name.
- * Original address: 0003:37FE.
  */
 #endif
 void findplayer(char *p)
@@ -885,11 +845,9 @@ void findplayer(char *p)
 
 #ifdef GCWINNT
 /* Set up a patient's saved record.
- * Original address: 0x00412089.
  */
 #else
 /* Set up a patient's saved record.
- * Original address: 0003:38A5.
  */
 #endif
 int PlayerInit(char *text)
@@ -937,11 +895,9 @@ int PlayerInit(char *text)
 
 #ifdef GCWINNT
 /* Give the readable name of a room.
- * Original address: 0x004122C3.
  */
 #else
 /* Give the readable name of a room.
- * Original address: 0003:3B6A.
  */
 #endif
 char * whereat(int room)
@@ -986,11 +942,9 @@ char * whereat(int room)
 
 #ifdef GCWINNT
 /* Build the list of installed IGM adventures.
- * Original address: 0x004125A2.
  */
 #else
 /* Build the list of installed IGM adventures.
- * Original address: 0003:3EB3.
  */
 #endif
 int buildigmlist(void)
@@ -1038,11 +992,9 @@ int buildigmlist(void)
 
 #ifdef GCWINNT
 /* Clear the patient record and set its starting values.
- * Original address: 0x00412A18.
  */
 #else
 /* Clear the patient record and set its starting values.
- * Original address: 0003:4478.
  */
 #endif
 void blankplayer(void)
@@ -1081,11 +1033,9 @@ void blankplayer(void)
 
 #ifdef GCWINNT
 /* Look up the attack bonus for a weapon.
- * Original address: 0x00412B9F.
  */
 #else
 /* Look up the attack bonus for a weapon.
- * Original address: 0003:465C.
  */
 #endif
 int weaponadd(int n)
@@ -1108,11 +1058,9 @@ int weaponadd(int n)
 
 #ifdef GCWINNT
 /* Look up the protection supplied by armor.
- * Original address: 0x00412C26.
  */
 #else
 /* Look up the protection supplied by armor.
- * Original address: 0003:46CB.
  */
 #endif
 int defenseadd(int n)
@@ -1135,11 +1083,9 @@ int defenseadd(int n)
 
 #ifdef GCWINNT
 /* Find the experience required for the next level.
- * Original address: 0x00412CAA.
  */
 #else
 /* Find the experience required for the next level.
- * Original address: 0003:4739.
  */
 #endif
 long uptonext(int level)
@@ -1161,11 +1107,9 @@ long uptonext(int level)
 
 #ifdef GCWINNT
 /* Roll the strength of a combat hit.
- * Original address: 0x00412D27.
  */
 #else
 /* Roll the strength of a combat hit.
- * Original address: 0003:47FB.
  */
 #endif
 int gethitlev(int first, int second, float low, float high)
@@ -1192,11 +1136,9 @@ int gethitlev(int first, int second, float low, float high)
 
 #ifdef GCWINNT
 /* Explain the selected patient editor field.
- * Original address: 0x00412DB3.
  */
 #else
 /* Explain the selected patient editor field.
- * Original address: 0003:48B0.
  */
 #endif
 void showedithelp(int n)
@@ -1395,11 +1337,9 @@ void showedithelp(int n)
 
 #ifdef GCWINNT
 /* Apply an answer in the patient editor.
- * Original address: 0x00413390.
  */
 #else
 /* Apply an answer in the patient editor.
- * Original address: 0003:503D.
  */
 #endif
 void changeplayer(void)
@@ -1606,11 +1546,9 @@ void changeplayer(void)
 
 #ifdef GCWINNT
 /* Copy the requested part of a string.
- * Original address: 0x00413985.
  */
 #else
 /* Copy the requested part of a string.
- * Original address: 0003:5AB6.
  */
 #endif
 char * midstring(char *text,int first,int last)
@@ -1633,11 +1571,9 @@ char * midstring(char *text,int first,int last)
 
 #ifdef GCWINNT
 /* Show the hospital map.
- * Original address: 0x004139D4.
  */
 #else
 /* Show the hospital map.
- * Original address: 0003:5B32.
  */
 #endif
 void viewmap(void)
@@ -1689,77 +1625,63 @@ void viewmap(void)
 
 #ifdef GCWINNT
 /* Check the patient's inventory for an item.
- * Original address: 0x00413C2F.
  */
 #else
 /* Check the patient's inventory for an item.
- * Original address: 0003:5DD0.
  */
 #endif
 int hasitem(int n) { int found=0; if(n>=0 && n<=18 && lun.items[n]=='*') found=1; return found; }
 
 #ifdef GCWINNT
 /* Add an item to the patient's inventory.
- * Original address: 0x00413C52.
  */
 #else
 /* Add an item to the patient's inventory.
- * Original address: 0003:5DFB.
  */
 #endif
 void giveitem(int n) { if(n>=0 && n<=18) lun.items[n]='*'; }
 
 #ifdef GCWINNT
 /* Take an item from the patient's inventory.
- * Original address: 0x00413C6A.
  */
 #else
 /* Take an item from the patient's inventory.
- * Original address: 0003:5E1D.
  */
 #endif
 void removeitem(int n) { if(n>=0 && n<=18) lun.items[n]=' '; }
 
 #ifdef GCWINNT
 /* Check a patient condition flag.
- * Original address: 0x00413C82.
  */
 #else
 /* Check a patient condition flag.
- * Original address: 0003:5E3F.
  */
 #endif
 int hasstat(short n) { int found=0; if(n>=0 && n<25 && lun.stats[n]=='*') found=1; return found; }
 
 #ifdef GCWINNT
 /* Set a patient condition flag.
- * Original address: 0x00413CAA.
  */
 #else
 /* Set a patient condition flag.
- * Original address: 0003:5E6A.
  */
 #endif
 void givestat(short n) { if(n>=0 && n<25) lun.stats[n]='*'; }
 
 #ifdef GCWINNT
 /* Clear a patient condition flag.
- * Original address: 0x00413CC7.
  */
 #else
 /* Clear a patient condition flag.
- * Original address: 0003:5E8C.
  */
 #endif
 void removestat(short n) { if(n>=0 && n<25) lun.stats[n]=' '; }
 
 #ifdef GCWINNT
 /* Pick a random line from a text file.
- * Original address: 0x00413CE4.
  */
 #else
 /* Pick a random line from a text file.
- * Original address: 0003:5EAE.
  */
 #endif
 char * randomline(char *name)
@@ -1774,11 +1696,9 @@ char * randomline(char *name)
 
 #ifdef GCWINNT
 /* Read a numbered line from a text file.
- * Original address: 0x00413DDF.
  */
 #else
 /* Read a numbered line from a text file.
- * Original address: 0003:5FEE.
  */
 #endif
 char * readline(short n,char *name)
@@ -1791,22 +1711,18 @@ char * readline(short n,char *name)
 
 #ifdef GCWINNT
 /* Check whether patients can meet in this room.
- * Original address: 0x00413E8B.
  */
 #else
 /* Check whether patients can meet in this room.
- * Original address: 0003:60CC.
  */
 #endif
 int issharedroom(int n) { if(n==3 || n==4 || n==21) return 1; return 0; }
 
 #ifdef GCWINNT
 /* Exchange two entries in the score sort.
- * Original address: 0x00413EAB.
  */
 #else
 /* Exchange two entries in the score sort.
- * Original address: 0003:60EE.
  */
 #endif
 void qswitch(int first, int second)
@@ -1822,11 +1738,9 @@ void qswitch(int first, int second)
 
 #ifdef GCWINNT
 /* Sort the score entries by experience.
- * Original address: 0x00413EF9.
  */
 #else
 /* Sort the score entries by experience.
- * Original address: 0003:620A.
  */
 #endif
 void qshell(int count)
@@ -1850,11 +1764,9 @@ void qshell(int count)
 
 #ifdef GCWINNT
 /* Interpret an IGM value or command.
- * Original address: 0x00413F67.
  */
 #else
 /* Interpret an IGM value or command.
- * Original address: 0003:62AD.
  */
 #endif
 int getigmval(char *text)
@@ -2268,11 +2180,9 @@ int getigmval(char *text)
 
 #ifdef GCWINNT
 /* Read the hospital's configuration file.
- * Original address: 0x0041527E.
  */
 #else
 /* Read the hospital's configuration file.
- * Original address: 0003:7AD2.
  */
 #endif
 void cnfload(void)
@@ -2429,11 +2339,9 @@ void cnfload(void)
 
 #ifdef GCWINNT
 /* Show the configuration editor.
- * Original address: 0x00415CEC.
  */
 #else
 /* Show the configuration editor.
- * Original address: 0003:8B7F.
  */
 #endif
 void configedit(void)
@@ -2457,11 +2365,9 @@ void configedit(void)
 
 #ifdef GCWINNT
 /* Explain the selected configuration field.
- * Original address: 0x00415EC0.
  */
 #else
 /* Explain the selected configuration field.
- * Original address: 0003:8DBC.
  */
 #endif
 void showeditcnf(int n)
@@ -2621,11 +2527,9 @@ void showeditcnf(int n)
 
 #ifdef GCWINNT
 /* Apply an answer in the configuration editor.
- * Original address: 0x00416412.
  */
 #else
 /* Apply an answer in the configuration editor.
- * Original address: 0003:93DF.
  */
 #endif
 void changecnf(void)
@@ -2746,11 +2650,9 @@ void changecnf(void)
 
 #ifdef GCWINNT
 /* Write the hospital's configuration file.
- * Original address: 0x00416917.
  */
 #else
 /* Write the hospital's configuration file.
- * Original address: 0003:9AD5.
  */
 #endif
 void cnfsave(void)
@@ -2784,11 +2686,9 @@ void cnfsave(void)
 
 #ifdef GCWINNT
 /* Assign a value to an IGM variable.
- * Original address: 0x00416B6D.
  */
 #else
 /* Assign a value to an IGM variable.
- * Original address: 0003:9E5D.
  */
 #endif
 void setval(char *p)
@@ -2823,11 +2723,9 @@ void setval(char *p)
 
 #ifdef GCWINNT
 /* Evaluate an IGM condition.
- * Original address: 0x00416DF6.
  */
 #else
 /* Evaluate an IGM condition.
- * Original address: 0003:A1E9.
  */
 #endif
 int ifval(char *text)
@@ -2891,11 +2789,9 @@ int ifval(char *text)
 
 #ifdef GCWINNT
 /* Interpret an IGM random-number expression.
- * Original address: 0x0041701C.
  */
 #else
 /* Interpret an IGM random-number expression.
- * Original address: 0003:A4A1.
  */
 #endif
 int igmrand(char *text)
@@ -2922,11 +2818,9 @@ int igmrand(char *text)
 
 #ifdef GCWINNT
 /* Copy text into the requested IGM variable.
- * Original address: 0x004170F1.
  */
 #else
 /* Copy text into the requested IGM variable.
- * Original address: 0003:A5A4.
  */
 #endif
 void copyto(char * text)
@@ -2944,11 +2838,9 @@ void copyto(char * text)
 
 #ifdef GCWINNT
 /* Change the case of text in the requested way.
- * Original address: 0x0041716B.
  */
 #else
 /* Change the case of text in the requested way.
- * Original address: 0003:A642.
  */
 #endif
 void swapcase(char *text, int mode)
@@ -2983,11 +2875,9 @@ void swapcase(char *text, int mode)
 
 #ifdef GCWINNT
 /* Remove unwanted characters from IGM text.
- * Original address: 0x004172A0.
  */
 #else
 /* Remove unwanted characters from IGM text.
- * Original address: 0003:A7B5.
  */
 #endif
 void stripit(char *text)
@@ -3008,11 +2898,9 @@ void stripit(char *text)
 
 #ifdef GCWINNT
 /* Evaluate an IGM string expression.
- * Original address: 0x00417311.
  */
 #else
 /* Evaluate an IGM string expression.
- * Original address: 0003:A847.
  */
 #endif
 void string_e(char *p)
@@ -3031,11 +2919,9 @@ void string_e(char *p)
 
 #ifdef GCWINNT
 /* Select part of an IGM string.
- * Original address: 0x004173EE.
  */
 #else
 /* Select part of an IGM string.
- * Original address: 0003:A953.
  */
 #endif
 void string_mid(char *s)
@@ -3067,11 +2953,9 @@ void string_mid(char *s)
 
 #ifdef GCWINNT
 /* Test the end of an IGM string.
- * Original address: 0x0041750C.
  */
 #else
 /* Test the end of an IGM string.
- * Original address: 0003:AABF.
  */
 #endif
 int string_endswith(char *text)
@@ -3107,11 +2991,9 @@ int string_endswith(char *text)
 
 #ifdef GCWINNT
 /* Test the beginning of an IGM string.
- * Original address: 0x0041771F.
  */
 #else
 /* Test the beginning of an IGM string.
- * Original address: 0003:AD44.
  */
 #endif
 int string_beginswith(char *s)
@@ -3147,11 +3029,9 @@ int string_beginswith(char *s)
 
 #ifdef GCWINNT
 /* Find text within an IGM string.
- * Original address: 0x00417932.
  */
 #else
 /* Find text within an IGM string.
- * Original address: 0003:AFC9.
  */
 #endif
 int string_inside(char *text)
@@ -3187,11 +3067,9 @@ int string_inside(char *text)
 
 #ifdef GCWINNT
 /* Compare two IGM strings.
- * Original address: 0x00417B45.
  */
 #else
 /* Compare two IGM strings.
- * Original address: 0003:B24E.
  */
 #endif
 int string_sameas(char *p)
@@ -3227,11 +3105,9 @@ int string_sameas(char *p)
 
 #ifdef GCWINNT
 /* Show the hospital's hall of fame.
- * Original address: 0x00417D58.
  */
 #else
 /* Show the hospital's hall of fame.
- * Original address: 0003:B4D3.
  */
 #endif
 void hallfame(void)
@@ -3264,11 +3140,9 @@ void hallfame(void)
 
 #ifdef GCWINNT
 /* List the patients in this room.
- * Original address: 0x00417E61.
  */
 #else
 /* List the patients in this room.
- * Original address: 0003:B60E.
  */
 #endif
 void whoishere(void)
@@ -3298,11 +3172,9 @@ void whoishere(void)
 
 #ifdef GCWINNT
 /* Build a terminal color sequence.
- * Original address: 0x00417F84.
  */
 #else
 /* Build a terminal color sequence.
- * Original address: 0003:B78C.
  */
 #endif
 char * makecolor(int forecode, int backcode, int attribute)
@@ -3335,22 +3207,18 @@ char * makecolor(int forecode, int backcode, int attribute)
 
 #ifdef GCWINNT
 /* Select the foreground and background colors.
- * Original address: 0x00418144.
  */
 #else
 /* Select the foreground and background colors.
- * Original address: 0003:B9AD.
  */
 #endif
 void setcolor(int a,int b) { prf("%s",makecolor(a,b,0)); }
 
 #ifdef GCWINNT
 /* Look up a prompt in the message file.
- * Original address: 0x00418167.
  */
 #else
 /* Look up a prompt in the message file.
- * Original address: 0003:B9DA.
  */
 #endif
 char * prompt(int n)
@@ -3420,11 +3288,9 @@ char * prompt(int n)
 
 #ifdef GCWINNT
 /* Append a letter to the hospital mail file.
- * Original address: 0x004184FD.
  */
 #else
 /* Append a letter to the hospital mail file.
- * Original address: 0003:BE33.
  */
 #endif
 void writemail(char *first, char *second, char *text, int value)
@@ -3441,11 +3307,9 @@ void writemail(char *first, char *second, char *text, int value)
 
 #ifdef GCWINNT
 /* Read the patient's next letter.
- * Original address: 0x0041856E.
  */
 #else
 /* Read the patient's next letter.
- * Original address: 0003:BEE4.
  */
 #endif
 void readmail(void)
@@ -3464,11 +3328,9 @@ void readmail(void)
 
 #ifdef GCWINNT
 /* Enter an IGM, optionally saving the return position.
- * Original address: 0x004185DF.
  */
 #else
 /* Enter an IGM, optionally saving the return position.
- * Original address: 0003:BF8E.
  */
 #endif
 void goigm(char *name, char *label, int save)
@@ -3530,11 +3392,9 @@ void goigm(char *name, char *label, int save)
 
 #ifdef GCWINNT
 /* Place the patient back in the game.
- * Original address: 0x004188C1.
  */
 #else
 /* Place the patient back in the game.
- * Original address: 0003:C3BA.
  */
 #endif
 void begngame(void)
@@ -3559,11 +3419,9 @@ void begngame(void)
 
 #ifdef GCWINNT
 /* Reload the requested patient record and its file position.
- * Original address: 0x00418952.
  */
 #else
 /* Reload the requested patient record and its file position.
- * Original address: 0003:C46B.
  */
 #endif
 void reload(int which)
@@ -3582,22 +3440,18 @@ void reload(int which)
 
 #ifdef GCWINNT
 /* Move the terminal cursor to a row and column.
- * Original address: 0x004189D9.
  */
 #else
 /* Move the terminal cursor to a row and column.
- * Original address: 0003:C545.
  */
 #endif
 void position(int row,int column) { sprintf(text1,"%c[%d;%dH",27,column,row); prf(text1); }
 
 #ifdef GCWINNT
 /* List the patients currently playing.
- * Original address: 0x00418A03.
  */
 #else
 /* List the patients currently playing.
- * Original address: 0003:C57D.
  */
 #endif
 void listonline(void)
@@ -3636,22 +3490,18 @@ void listonline(void)
 
 #ifdef GCWINNT
 /* Check whether a character is a vowel.
- * Original address: 0x00418BE3.
  */
 #else
 /* Check whether a character is a vowel.
- * Original address: 0003:C7F6.
  */
 #endif
 int isvowel(char c) { int found=0; if(c=='a'||c=='A'||c=='e'||c=='E'||c=='i'||c=='I'||c=='o'||c=='O'||c=='u'||c=='U') found=1; return found; }
 
 #ifdef GCWINNT
 /* Check a proposed patient name.
- * Original address: 0x00418C1C.
  */
 #else
 /* Check a proposed patient name.
- * Original address: 0003:C831.
  */
 #endif
 int validatename(char *text)
@@ -3676,11 +3526,9 @@ int validatename(char *text)
 
 #ifdef GCWINNT
 /* Append a maintenance or error marker to the hospital log.
- * Original address: 0x00418CB2.
  */
 #else
 /* Append a maintenance or error marker to the hospital log.
- * Original address: 0003:C90A.
  */
 #endif
 void tag(int reason)
@@ -3720,11 +3568,9 @@ void tag(int reason)
 
 #ifdef GCWINNT
 /* Pick and display a title screen.
- * Original address: 0x00418EF9.
  */
 #else
 /* Pick and display a title screen.
- * Original address: 0003:CC49.
  */
 #endif
 void showtitle(void)
@@ -3739,11 +3585,9 @@ void showtitle(void)
 
 #ifdef GCWINNT
 /* Make the four-character code used by the game.
- * Original address: 0x00418F2F.
  */
 #else
 /* Make the four-character code used by the game.
- * Original address: 0003:CC9C.
  */
 #endif
 char * newcode(void)
@@ -3758,11 +3602,9 @@ char * newcode(void)
 
 #ifdef GCWINNT
 /* Add this patient to the online list.
- * Original address: 0x00418F72.
  */
 #else
 /* Add this patient to the online list.
- * Original address: 0003:CD04.
  */
 #endif
 void addonline(void)
@@ -3800,11 +3642,9 @@ void addonline(void)
 
 #ifdef GCWINNT
 /* Look up a monster's name.
- * Original address: 0x00419120.
  */
 #else
 /* Look up a monster's name.
- * Original address: 0003:CF4A.
  */
 #endif
 char * monstername(int n)
@@ -3820,22 +3660,18 @@ char * monstername(int n)
 
 #ifdef GCWINNT
 /* Roll a number between the supplied limits.
- * Original address: 0x00419198.
  */
 #else
 /* Roll a number between the supplied limits.
- * Original address: 0003:CFE5.
  */
 #endif
 int getrandom(int low,int high) { if(low>high) return 0; if(low==0 && high==0) return 0; return rand()%(high+1-low)+low; }
 
 #ifdef GCWINNT
 /* Remove control characters from the text.
- * Original address: 0x004191CA.
  */
 #else
 /* Remove control characters from the text.
- * Original address: 0003:D021.
  */
 #endif
 char * absolute(char *p)
@@ -3847,11 +3683,9 @@ char * absolute(char *p)
 
 #ifdef GCWINNT
 /* Strip game color codes from text.
- * Original address: 0x0041920C.
  */
 #else
 /* Strip game color codes from text.
- * Original address: 0003:D08B.
  */
 #endif
 char * removecolor(char *p)
@@ -3865,11 +3699,9 @@ char * removecolor(char *p)
 
 #ifdef GCWINNT
 /* Scale a long value by a random factor.
- * Original address: 0x0041926B.
  */
 #else
 /* Scale a long value by a random factor.
- * Original address: 0003:D124.
  */
 #endif
 long getlongvalue(long amount,float low,float high)
@@ -3891,11 +3723,9 @@ long getlongvalue(long amount,float low,float high)
 
 #ifdef GCWINNT
 /* Scale an integer value by a random factor.
- * Original address: 0x004192CB.
  */
 #else
 /* Scale an integer value by a random factor.
- * Original address: 0003:D195.
  */
 #endif
 int getvalue(int a,float b,float c)
@@ -3920,11 +3750,9 @@ int getvalue(int a,float b,float c)
 
 #ifdef GCWINNT
 /* Send speech to the other patients who can hear it.
- * Original address: 0x00419357.
  */
 #else
 /* Send speech to the other patients who can hear it.
- * Original address: 0003:D240.
  */
 #endif
 void saystuff(char *text, int mode, int room)
@@ -3986,11 +3814,9 @@ void saystuff(char *text, int mode, int room)
 
 #ifdef GCWINNT
 /* Explain that both licensed player slots are already occupied.
- * Original address: 0x0041968B.
  */
 #else
 /* Explain that both licensed player slots are already occupied.
- * Original address: 0003:D5EA.
  */
 #endif
 void showstart78(void)
@@ -4014,11 +3840,9 @@ void showstart78(void)
 
 #ifdef GCWINNT
 /* Send a private message to another patient.
- * Original address: 0x0041974F.
  */
 #else
 /* Send a private message to another patient.
- * Original address: 0003:D6A7.
  */
 #endif
 void whisper(char *who,char *text)
@@ -4073,11 +3897,9 @@ void whisper(char *who,char *text)
 
 #ifdef GCWINNT
 /* Deliver text to the named online patient.
- * Original address: 0x0041996D.
  */
 #else
 /* Deliver text to the named online patient.
- * Original address: 0003:D901.
  */
 #endif
 void direct(char *who,char *text,int room)
@@ -4147,22 +3969,18 @@ void direct(char *who,char *text,int room)
 
 #ifdef GCWINNT
 /* Clear the pending game-won flag.
- * Original address: 0x00419CC1.
  */
 #else
 /* Clear the pending game-won flag.
- * Original address: 0003:DCB0.
  */
 #endif
 void game_just_won(void) { game_won=0; }
 
 #ifdef GCWINNT
 /* Announce the winner to the other patients.
- * Original address: 0x00419CCB.
  */
 #else
 /* Announce the winner to the other patients.
- * Original address: 0003:DCC1.
  */
 #endif
 void notifywin(void)
@@ -4174,22 +3992,18 @@ void notifywin(void)
 
 #ifdef GCWINNT
 /* Format today's date for the game files.
- * Original address: 0x00419D0C.
  */
 #else
 /* Format today's date for the game files.
- * Original address: 0003:DD13.
  */
 #endif
 char * make_date(void) { strcpy(color_buf,ncdate(today())); return color_buf; }
 
 #ifdef GCWINNT
 /* Format the current time for the game files.
- * Original address: 0x00419D2D.
  */
 #else
 /* Format the current time for the game files.
- * Original address: 0003:DD52.
  */
 #endif
 char * make_time(void)
@@ -4218,11 +4032,9 @@ char * make_time(void)
 
 #ifdef GCWINNT
 /* Describe an action and its result to the room.
- * Original address: 0x00419DFF.
  */
 #else
 /* Describe an action and its result to the room.
- * Original address: 0003:DE50.
  */
 #endif
 void action(char *text, char *message, char *success)

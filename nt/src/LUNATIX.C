@@ -116,7 +116,6 @@ char bbs_number[10];
 int lunatix_state;
 
 /* Open our files, read the options and register the hospital with the host.
- * Original address: 0x0040115C.
  */
 void init__lunatix(void)
 {
@@ -236,7 +235,6 @@ void init__lunatix(void)
 }
 
 /* Check for news when a patient logs on.
- * Original address: 0x00401849.
  */
 int lunatix_logon(void)
 {
@@ -249,7 +247,6 @@ int lunatix_logon(void)
 }
 
 /* Return control to the right hospital prompt.
- * Original address: 0x00401877.
  */
 short lunret(void)
 {
@@ -276,7 +273,6 @@ short lunret(void)
 }
 
 /* Close the hospital files when the host shuts down.
- * Original address: 0x00401A0B.
  */
 void lunsd(void)
 {
@@ -291,7 +287,6 @@ void lunsd(void)
 }
 
 /* Send this line of input to the active part of the game.
- * Original address: 0x00401AF1.
  */
 int mainhandler(void)
 {
@@ -308,7 +303,6 @@ int mainhandler(void)
 }
 
 /* Admit a patient and collect the details for a new character.
- * Original address: 0x00401B77.
  */
 int startgame(void)
 {
@@ -585,7 +579,6 @@ ask_illness:
 }
 
 /* Handle the menu before a patient enters the hospital.
- * Original address: 0x0040277A.
  */
 int preplaymenu(void)
 {
@@ -787,7 +780,6 @@ int preplaymenu(void)
 }
 
 /* Tell the host whether this patient is still in the game.
- * Original address: 0x00402F57.
  */
 short inglobal(void)
 {
@@ -801,7 +793,6 @@ short inglobal(void)
 }
 
 /* Handle commands in the hospital rooms.
- * Original address: 0x00402FCB.
  */
 int playgame(void)
 {
@@ -2966,7 +2957,6 @@ int playgame(void)
 }
 
 /* Show the room and apply its entry effects.
- * Original address: 0x00408FE5.
  */
 void displayroom(short room)
 {
@@ -3173,7 +3163,6 @@ finish_room:
 }
 
 /* Expand our color codes and print the text.
- * Original address: 0x004099E2.
  */
 void printcolor(char *p)
 {
@@ -3181,7 +3170,6 @@ void printcolor(char *p)
 }
 
 /* Continue a pending player scan or IGM command.
- * Original address: 0x00409A1D.
  */
 void lunatix_status(void)
 {
@@ -3842,7 +3830,6 @@ void lunatix_status(void)
 }
 
 /* Show today's or yesterday's hospital news.
- * Original address: 0x0040B9BC.
  */
 void viewdaily(int flag)
 {
@@ -3860,12 +3847,10 @@ void viewdaily(int flag)
 }
 
 /* Print the command prompt for this room.
- * Original address: 0x0040BA53.
  */
 void showmainprompt(void) { setcolor(9,0); showroomprompt(lun.room); usrptr->substt=20; outprf(usrnum); }
 
 /* Play a round of combat and settle the result.
- * Original address: 0x0040BA89.
  */
 int attack(int flag)
 {
@@ -4129,7 +4114,6 @@ oth.weapon=foe_weapon;
 }
 
 /* Save the patient when the connection drops.
- * Original address: 0x0040C909.
  */
 void lunatix_huprou(void)
 {
@@ -4137,7 +4121,6 @@ void lunatix_huprou(void)
 }
 
 /* Find the level earned by this much experience.
- * Original address: 0x0040C926.
  */
 short findthelevel(long value)
 {
@@ -4150,7 +4133,6 @@ short findthelevel(long value)
 }
 
 /* Copy a game file using the shared file buffer.
- * Original address: 0x0040C956.
  */
 void syscopy(char *from,char *to)
 {
@@ -4172,7 +4154,6 @@ void syscopy(char *from,char *to)
 }
 
 /* Fill in the patient and hospital names in a message.
- * Original address: 0x0040C9E2.
  */
 char * setstring(char *s,char *a,char *b)
 {
@@ -4193,12 +4174,10 @@ char * setstring(char *s,char *a,char *b)
 }
 
 /* Set the host's input limit for the next answer.
- * Original address: 0x0040CA70.
  */
 void setinputlen(int n) { int result; result=btumil(usrnum,n); btuxnf(usrnum,0,19); if(result) { } }
 
 /* Continue the hospital's purchases, questions and special encounters.
- * Original address: 0x0040CAA0.
  */
 int special(void)
 {
