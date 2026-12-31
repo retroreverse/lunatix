@@ -1,8 +1,9 @@
 """Paths shared by the whole-DLL build and its verifier."""
+import os
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-DEDOS = Path.home().joinpath('agent/dedos')
+DEDOS = Path(os.environ.get('RETRO_WORKSPACE', '.'))
 BC = DEDOS / 'research/nt-gsbl/toolchain/BC5'
 LINK_BC = BC                                   # startup object, runtime library and linker
 BCC32 = BC / 'BIN/BCC32.EXE'

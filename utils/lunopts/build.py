@@ -18,9 +18,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE/'tools'))
 sys.dont_write_bytecode = True
-BC31, QB45 = Path.home().joinpath('agent/dedos/reconstructions/games/rpg-editors/toolchain/bc31'), Path.home().joinpath('agent/dedos/reconstructions/games/rpg-editors/toolchain/qb45')
+BC31, QB45 = Path(os.environ.get('RETRO_WORKSPACE', '.')) / 'reconstructions/games/rpg-editors/toolchain/bc31', Path(os.environ.get('RETRO_WORKSPACE', '.')) / 'reconstructions/games/rpg-editors/toolchain/qb45'
 ARCHIVES = Path(os.environ.get('ARCHIVES',
-    '/home/retroreverse/Claude/ibw/bbs/software/MAJORBBS-WORLDGROUP/2 Modules/Games'))
+    os.path.join(os.environ.get('RETRO_WORKSPACE', '.'), 'software/MAJORBBS-WORLDGROUP/2 Modules/Games')))
 
 # target: archive, member, size, SHA-256
 REF = {

@@ -1,6 +1,6 @@
 {
-  "target": "/home/retroreverse/agent/dedos/reconstructions/lunatix-decomp/build/whole-dll-nt/reference/LUNATIX.DLL",
-  "candidate": "/home/retroreverse/agent/dedos/reconstructions/lunatix-decomp/build/whole-dll-nt/LUNATIX.DLL",
+  "target": "<repo-path>",
+  "candidate": "<repo-path>",
   "target_sha256": "cf48e29ad792e20ed0ce9a79820da33ba97c8e65dd3c142ec5443b29c89d9be4",
   "candidate_sha256": "cf48e29ad792e20ed0ce9a79820da33ba97c8e65dd3c142ec5443b29c89d9be4",
   "target_bytes": 188416,
